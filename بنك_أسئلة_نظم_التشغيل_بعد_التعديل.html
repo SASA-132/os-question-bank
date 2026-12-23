@@ -1,0 +1,2783 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="carbon">
+  <title>مختبر بنك أسئلة نظم التشغيل — الفصول ٣ إلى ٦</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Carbon style tokens */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      --primary: #0f62fe;
+      --primary-hover: #0353e9;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      --font-headline: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Sans Arabic', 'IBM Plex Mono', monospace;
+
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+
+      /* 3. Shared tokens */
+      --positive: #198038;
+      --positive-bg: #defbe6;
+      --error-bg: #fff1f1;
+      --warning: #b28600;
+      --warning-bg: #fcf4d6;
+      --focus: #0f62fe;
+
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Header & Top Strip */
+    .app-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .header-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .header-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.125rem var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    .app-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .app-title strong {
+      font-weight: 700;
+    }
+
+    .creator-link-wrap {
+      margin-top: var(--space-md);
+    }
+    .creator-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      max-width: 100%;
+      color: #075e54;
+      text-decoration: none;
+      background: #e9f8f1;
+      border: 1px solid #b8e5cf;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(7, 94, 84, 0.08);
+      cursor: default;
+      user-select: text;
+      pointer-events: none;
+    }
+    .creator-link-icon {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      color: #ffffff;
+      background: #25d366;
+      border-radius: 11px;
+    }
+    .creator-link-copy {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.35;
+    }
+    .creator-link-copy strong {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .creator-link-copy small {
+      font-size: 0.75rem;
+      color: #39766b;
+    }
+    .app-subtitle {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      font-size: var(--body-size);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Carbon Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.9375rem;
+      line-height: 1.3;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn-danger-ghost {
+      background-color: var(--surface-container);
+      color: var(--error);
+      border-color: var(--outline-variant);
+    }
+    .btn-danger-ghost:hover:not(:disabled) {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* KPI Summary Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-tile {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      border-bottom: 2px solid transparent;
+    }
+    .kpi-tile.is-primary {
+      border-bottom: var(--indicator);
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .kpi-value {
+      font-family: 'IBM Plex Mono', 'IBM Plex Sans Arabic', monospace;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Chapter Mastery Strip */
+    .chapter-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .chapter-card {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid transparent;
+      border-bottom: 2px solid var(--outline-variant);
+      text-align: start;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-card:hover {
+      background: var(--surface-container-high);
+    }
+    .chapter-card.is-selected {
+      background: var(--primary-container);
+      border-bottom: 2px solid var(--primary);
+    }
+    .chapter-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      width: 100%;
+    }
+    .chapter-code {
+      font-family: 'IBM Plex Mono', 'IBM Plex Sans Arabic', monospace;
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .chapter-card.is-selected .chapter-code {
+      color: var(--on-primary-container);
+    }
+    .chapter-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .chapter-progress-track {
+      width: 100%;
+      height: 4px;
+      background: var(--outline-variant);
+      margin-top: var(--space-xs);
+      overflow: hidden;
+    }
+    .chapter-progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .chapter-stat {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Mode Tabs (Carbon 2px blue bar) */
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      border-bottom: var(--rule);
+      gap: var(--space-sm);
+    }
+    .mode-tab {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      margin-bottom: -1px;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .mode-tab:hover:not(:disabled) {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+    .mode-tab:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+      filter: grayscale(0.5);
+    }
+    .mode-tab.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    /* Filter Toolbar & Inputs */
+    .toolbar-panel {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .field-control {
+      height: 44px;
+      background: var(--background);
+      border: 0;
+      border-bottom: var(--field-rule);
+      padding: 0 var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      border-radius: 0;
+      width: 100%;
+    }
+    select.field-control {
+      padding-inline-end: var(--space-xl);
+    }
+    .field-control:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: -2px;
+    }
+
+    .toggle-check {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.9375rem;
+      padding: 0 var(--space-xs);
+    }
+    .toggle-check input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Workspace Split (Asymmetric 8 + 4) */
+    .workspace-split {
+      display: block;
+      width: 100%;
+    }
+
+    /* Question Card */
+    .question-stage {
+      position: relative;
+      isolation: isolate;
+      background: #ffffff;
+      padding: clamp(1.25rem, 3vw, 2rem);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      border: 2px solid var(--primary);
+      border-radius: 18px;
+      box-shadow: 0 10px 0 rgba(15, 98, 254, 0.10), 0 16px 34px rgba(22, 22, 22, 0.10);
+    }
+    .question-stage::before {
+      content: "مكان السؤال والإجابة";
+      display: inline-flex;
+      align-self: flex-start;
+      align-items: center;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid rgba(15, 98, 254, 0.22);
+    }
+    .question-text {
+      background: #f4f8ff;
+      border: 1px solid #c6d9ff;
+      border-inline-start: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      max-width: none;
+    }
+    .options-list {
+      background: #f8faff;
+      border: 1px solid #d8e4fb;
+      border-radius: 14px;
+      padding: clamp(0.75rem, 2vw, 1.1rem);
+    }
+    .option-btn {
+      border-radius: 10px;
+      min-height: 58px;
+      border-width: 1.5px;
+    }
+
+    .question-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+    }
+
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .q-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.125rem var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 500;
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .q-tag--primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .q-tag--num {
+      font-family: 'IBM Plex Mono', 'IBM Plex Sans Arabic', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bookmark-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .bookmark-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .bookmark-btn.is-saved {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    .question-text {
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    /* Options List */
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      text-align: start;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.875rem;
+      border: 1px solid var(--outline-variant);
+    }
+
+    .option-text {
+      font-size: var(--body-size);
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    .option-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .option-btn.is-selected .option-key {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .option-btn.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+    .option-btn.is-correct .option-key {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    .option-btn.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+    .option-btn.is-wrong .option-key {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Notification Strip (Carbon 3px border-inline-start) */
+    .feedback-strip {
+      background: var(--background);
+      padding: var(--space-md);
+      border-inline-start: 3px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .feedback-strip.is-correct {
+      border-inline-start-color: var(--positive);
+      background: var(--positive-bg);
+    }
+    .feedback-strip.is-wrong {
+      border-inline-start-color: var(--error);
+      background: var(--error-bg);
+    }
+    .feedback-strip.is-info {
+      border-inline-start-color: var(--primary);
+      background: var(--background);
+    }
+    .feedback-title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .feedback-strip.is-correct .feedback-title { color: var(--positive); }
+    .feedback-strip.is-wrong .feedback-title { color: var(--error); }
+    .feedback-body {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+
+    .question-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule);
+    }
+
+    .nav-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .kbd-hint {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .kbd-box {
+      font-family: 'IBM Plex Mono', monospace;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: 0.0625rem 0.375rem;
+      font-size: 0.75rem;
+    }
+
+    /* Sidebar Navigator */
+    .side-panel {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .side-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .q-map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 4px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+
+    .q-dot {
+      min-height: 36px;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--on-surface);
+      position: relative;
+    }
+    .q-dot:hover {
+      background: var(--surface-container-high);
+    }
+    .q-dot.is-current {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+      font-weight: 700;
+    }
+    .q-dot.is-right {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+    .q-dot.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 600;
+    }
+    .q-dot.is-answered-exam {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .q-dot.is-bookmarked::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      inset-inline-end: 2px;
+      width: 5px;
+      height: 5px;
+      background: var(--warning);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-xs);
+      border-top: var(--rule);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border: 1px solid var(--outline-variant);
+      display: inline-block;
+    }
+
+    /* Exam Config & Results */
+    .exam-setup-panel {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .exam-setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .exam-chapter-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .exam-chip-check {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+    }
+
+    .exam-timer-bar {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--indicator);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .timer-readout {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1.125rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .results-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .result-ch-tile {
+      background: var(--background);
+      padding: var(--space-md);
+      border-top: 2px solid var(--primary);
+    }
+
+    /* Explorer Table & Cards */
+    .bank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-top: var(--rule);
+    }
+    .bank-item {
+      padding: var(--space-md);
+      border-bottom: var(--rule);
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .bank-item:nth-child(even) {
+      background: var(--surface-container-low);
+    }
+    .bank-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .bank-item-q {
+      font-weight: 600;
+      font-size: 1rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .bank-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-xs) var(--space-md);
+      padding-inline-start: var(--space-sm);
+    }
+    .bank-opt {
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      border-inline-start: 2px solid transparent;
+    }
+    .bank-opt.is-answer {
+      color: var(--positive);
+      background: var(--positive-bg);
+      border-inline-start-color: var(--positive);
+      font-weight: 600;
+    }
+    .bank-exp {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border-inline-start: 3px solid var(--primary);
+      padding: var(--space-xs) var(--space-md);
+      margin-top: var(--space-xs);
+    }
+
+    /* Clear question and answer cards in the answer bank */
+    #x-list {
+      display: grid;
+      gap: 1rem;
+    }
+    #x-list .bank-item {
+      padding: clamp(1rem, 2.5vw, 1.5rem);
+      border: 1px solid #d6e2f5;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 5px 16px rgba(18, 48, 92, 0.07);
+      gap: 0.9rem;
+    }
+    #x-list .bank-item:nth-child(even) {
+      background: #fff;
+    }
+    #x-list .bank-item-q {
+      display: block;
+      padding: 1rem 1.1rem;
+      border: 1px solid #c8dcff;
+      border-inline-start: 5px solid var(--primary);
+      border-radius: 12px;
+      background: #f2f7ff;
+      color: #172b4d;
+      font-size: 1.05rem;
+      line-height: 1.9;
+    }
+    #x-list .bank-options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+      padding: 0;
+    }
+    #x-list .bank-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      min-height: 46px;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid #e0e7f1;
+      border-radius: 11px;
+      border-inline-start: 4px solid #cbd5e1;
+      background: #fbfcfe;
+      color: #35445a;
+      line-height: 1.7;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    #x-list .bank-opt.is-answer {
+      border-color: #a7dfbd;
+      border-inline-start-color: #198038;
+      background: #eaf8ef;
+      color: #12632d;
+      font-weight: 700;
+    }
+    #x-list .bank-exp {
+      margin-top: 0.15rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid #b8d8ff;
+      border-inline-start: 5px solid var(--primary);
+      border-radius: 11px;
+      background: #f4f8ff;
+      line-height: 1.85;
+      font-size: 0.92rem;
+    }
+    #x-list .bank-exp strong {
+      display: block;
+      margin-bottom: 0.3rem;
+      color: var(--primary);
+    }
+
+    /* Empty State & Inline Banner */
+    .empty-box {
+      background: var(--surface-container);
+      padding: var(--space-xl);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .inline-notice {
+      background: var(--surface-container);
+      border-inline-start: 3px solid var(--primary);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Footer */
+    .app-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .chapter-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .app-header { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; }
+      .chapter-strip { grid-template-columns: 1fr; }
+      .question-stage { padding: var(--space-md); }
+      .option-btn { grid-template-columns: 30px minmax(0, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    .kpi-bookmark-trigger{border:0;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer;padding:0;text-align:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:5px}
+    .kpi-bookmark-trigger:hover{color:var(--primary)}
+    .saved-overlay{position:fixed;inset:0;z-index:9999;background:rgba(10,18,30,.52);display:none;align-items:center;justify-content:center;padding:18px}
+    .saved-overlay.is-open{display:flex}
+    .saved-panel{background:var(--background);color:var(--on-surface);width:min(760px,100%);max-height:min(86vh,900px);overflow:auto;border-radius:16px;box-shadow:0 20px 70px #0005;padding:22px}
+    .saved-head{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-22px;background:var(--background);padding:4px 0 14px;z-index:2;border-bottom:1px solid var(--outline-variant)}
+    .saved-list{display:grid;gap:12px;margin-top:16px}
+    .saved-question{border:1px solid var(--outline-variant);border-radius:12px;padding:15px;display:grid;gap:10px}
+    .saved-question p{margin:0;line-height:1.8}
+    .saved-meta{font-size:.8rem;color:var(--on-surface-variant)}
+    .saved-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .saved-empty{text-align:center;padding:38px 12px;color:var(--on-surface-variant)}
+    .share-progress-btn{white-space:nowrap}
+    @media(max-width:600px){.saved-panel{padding:15px}.saved-head{top:-15px}.header-actions{flex-wrap:wrap}}
+
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Header -->
+    <header class="app-header">
+      <div>
+        <div class="header-meta">
+          <span class="header-tag">
+            <i data-lucide="cpu" width="14" height="14" aria-hidden="true"></i>
+            أساسيات الحاسب ونظم التشغيل
+          </span>
+          <span>بنك الأسئلة التفاعلي (الفصول ٣ – ٦)</span>
+        </div>
+        <h1 class="app-title">مختبر مراجعة <strong>نظم التشغيل</strong></h1>
+        <div class="creator-link-wrap">
+          <div class="creator-link" aria-label="اسم صاحب الموقع">
+            <span class="creator-link-icon" aria-hidden="true"><i data-lucide="user-round" width="18" height="18"></i></span>
+            <span class="creator-link-copy">
+              <strong>by Private_hymo</strong>
+              <small>إعداد وتطوير</small>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="exportProgressCsv()">
+          <i data-lucide="share-2" width="16" height="16" aria-hidden="true"></i>
+          شارك التقدم بتاعك
+        </button>
+        <button type="button" id="reset-progress-btn" class="btn btn-danger-ghost btn-sm" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+          ابدأ من الأول
+        </button>
+      </div>
+    </header>
+
+    <!-- Status Notice (for exports / reset / first visit) -->
+    <div id="status-banner" class="inline-notice hidden" role="status" aria-live="polite">
+      <span id="status-banner-text"></span>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="dismissBanner()">إغلاق</button>
+    </div>
+
+    <!-- Top KPI Row -->
+    <section aria-label="ملخص التقدم والإتقان" class="kpi-grid">
+      <div class="kpi-tile is-primary">
+        <span class="kpi-label">التقدم الكلي في البنك</span>
+        <span class="kpi-value" id="kpi-completed">0 / 230</span>
+        <span class="kpi-sub" id="kpi-completed-pct">0% من إجمالي الأسئلة</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="kpi-label">دقة الإجابات</span>
+        <span class="kpi-value" id="kpi-accuracy">—%</span>
+        <span class="kpi-sub" id="kpi-accuracy-sub">أجب عن سؤال واحد على الأقل</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="kpi-label">أسئلة تحتاج مراجعة</span>
+        <span class="kpi-value" id="kpi-wrong-count">0</span>
+        <span class="kpi-sub">إجابات خاطئة في التدريب</span>
+      </div>
+      <div class="kpi-tile">
+        <span class="kpi-label">المحفوظة بالمفضلة</span>
+        <button type="button" class="kpi-value kpi-bookmark-trigger" id="kpi-bookmark-count" onclick="openBookmarksPanel()" aria-label="عرض الأسئلة المحفوظة">0</button>
+        <span class="kpi-sub">أسئلة مميزة للتركيز قبل الامتحان</span>
+      </div>
+    </section>
+
+    <!-- Mode Navigation Tabs -->
+    <nav class="mode-tabs" aria-label="أوضاع الدراسة">
+      <button type="button" class="mode-tab is-active" id="tab-practice" onclick="switchMode('practice')">
+        <i data-lucide="check-square" width="18" height="18" aria-hidden="true"></i>
+        حل مع نفسك
+      </button>
+      <button type="button" class="mode-tab" id="tab-exam" onclick="switchMode('exam')">
+        <i data-lucide="timer" width="18" height="18" aria-hidden="true"></i>
+        امتحن نفسك
+      </button>
+      <button type="button" class="mode-tab" id="tab-explorer" onclick="switchMode('explorer')">
+        <i data-lucide="search" width="18" height="18" aria-hidden="true"></i>
+        الإجابات مع الحل
+      </button>
+    </nav>
+
+    <!-- ==================== MODE 1: PRACTICE ==================== -->
+    <section id="view-practice" aria-label="حل مع نفسك">
+      <div class="toolbar-panel" style="margin-bottom: var(--space-lg);">
+        <div class="field-group">
+          <label class="field-label" for="p-filter-chapter">الفصل الدراسي</label>
+          <select id="p-filter-chapter" class="field-control" onchange="applyPracticeFilters()">
+            <option value="all">جميع الفصول (٢٣٠ سؤالاً)</option>
+            <option value="3">الفصل ٣: إدارة العمليات (٦٠ سؤالاً)</option>
+            <option value="4">الفصل ٤: الخيوط وتعدد الخيوط (٦٠ سؤالاً)</option>
+            <option value="5">الفصل ٥: جدولة المعالج (٦٠ سؤالاً)</option>
+            <option value="6">الفصل ٦: الجمود <bdi dir="ltr">Deadlocks</bdi> (٥٠ سؤالاً)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="p-filter-type">نوع السؤال</label>
+          <select id="p-filter-type" class="field-control" onchange="applyPracticeFilters()">
+            <option value="all">الكل (اختيار من متعدد + صح وخطأ)</option>
+            <option value="mcq">اختيار من متعدد فقط (١٧٠)</option>
+            <option value="tf">صح وخطأ فقط (٦٠)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="p-filter-status">حالة المراجعة</label>
+          <select id="p-filter-status" class="field-control" onchange="applyPracticeFilters()">
+            <option value="all">جميع الأسئلة المطابقة</option>
+            <option value="unanswered">أسئلة لم تُحل بعد</option>
+            <option value="wrong">إجابات خاطئة فقط</option>
+            <option value="bookmarked">الأسئلة المحفوظة للمراجعة</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">خيار العرض</span>
+          <label class="toggle-check">
+            <input type="checkbox" id="p-shuffle-opts" onchange="toggleShuffleOptions(this.checked)">
+            <span>بعثرة ترتيب الخيارات</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="practice-empty" class="empty-box hidden">
+        <p style="margin:0; font-weight:600;">لا توجد أسئلة مطابقة لهذا الفلتر حالياً.</p>
+        <p style="margin:0; color:var(--on-surface-variant);">جرّب توسيع نطاق الحالة أو اختيار فصل آخر لمواصلة التدريب.</p>
+        <button type="button" class="btn btn-primary" onclick="resetPracticeFilters()">عرض جميع الأسئلة</button>
+      </div>
+
+      <div id="practice-workspace" class="workspace-split">
+        <!-- Main Question Stage -->
+        <div class="question-stage">
+          <div class="question-head">
+            <div class="q-badges">
+              <span class="q-tag q-tag--primary" id="p-q-chapter"></span>
+              <span class="q-tag" id="p-q-type"></span>
+              <span class="q-tag q-tag--num" id="p-q-position"></span>
+            </div>
+            <button type="button" id="p-bookmark-btn" class="bookmark-btn" onclick="toggleCurrentBookmark()">
+              <i data-lucide="bookmark" width="16" height="16" aria-hidden="true"></i>
+              <span id="p-bookmark-label">حفظ للمراجعة</span>
+            </button>
+          </div>
+
+          <h2 class="question-text" id="p-q-text"></h2>
+
+          <div class="options-list" id="p-options-list" role="radiogroup" aria-label="خيارات الإجابة"></div>
+
+          <div id="p-feedback" class="feedback-strip hidden" aria-live="polite">
+            <div class="feedback-title" id="p-feedback-title"></div>
+            <p class="feedback-body" id="p-feedback-body"></p>
+          </div>
+
+          <div class="question-footer">
+            <div class="nav-buttons">
+              <button type="button" class="btn btn-ghost" id="p-prev-btn" onclick="stepPractice(-1)">
+                <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+                السابق
+              </button>
+              <button type="button" class="btn btn-primary" id="p-next-btn" onclick="stepPractice(1)">
+                التالي
+                <i data-lucide="arrow-left" width="16" height="16" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="btn btn-secondary" id="p-retry-btn" onclick="retryCurrentQuestion()" style="display:none;">
+                إعادة محاولة هذا السؤال
+              </button>
+            </div>
+            <div class="kbd-hint" aria-hidden="true">
+              <span>اختصارات:</span>
+              <span class="kbd-box">1–4</span> للاختيار
+              <span class="kbd-box">←</span>/<span class="kbd-box">→</span> للتنقل
+            </div>
+          </div>
+        </div>
+</div>
+    </section>
+
+    <!-- ==================== MODE 2: MOCK EXAM ==================== -->
+    <section id="view-exam" class="hidden" aria-label="وضع امتحن نفسك">
+      <!-- Setup Screen -->
+      <div id="exam-setup" class="exam-setup-panel">
+        <div>
+          <h2 style="margin:0 0 var(--space-xs) 0; font-size:var(--headline-size);">إعداد امتحن نفسك</h2>
+          <p style="margin:0; color:var(--on-surface-variant);">
+            اختر الفصول وعدد الأسئلة لإنشاء نموذج اختبار عشوائي بدون إظهار التصحيح حتى تسليم الاختبار.
+          </p>
+        </div>
+
+        <div>
+          <div class="field-label" style="margin-bottom:var(--space-xs);">الفصول المشمولة في الاختبار</div>
+          <div class="exam-chapter-checks">
+            <label class="exam-chip-check"><input type="checkbox" class="exam-ch-cb" value="3" checked> الفصل ٣: العمليات (٦٠)</label>
+            <label class="exam-chip-check"><input type="checkbox" class="exam-ch-cb" value="4" checked> الفصل ٤: الخيوط (٦٠)</label>
+            <label class="exam-chip-check"><input type="checkbox" class="exam-ch-cb" value="5" checked> الفصل ٥: الجدولة (٦٠)</label>
+            <label class="exam-chip-check"><input type="checkbox" class="exam-ch-cb" value="6" checked> الفصل ٦: الجمود (٥٠)</label>
+          </div>
+        </div>
+
+        <div class="exam-setup-grid">
+          <div class="field-group">
+            <label class="field-label" for="e-count">عدد أسئلة الاختبار</label>
+            <select id="e-count" class="field-control">
+              <option value="15">١٥ سؤالاً (مراجعة سريعة — ١٠ دقائق)</option>
+              <option value="30" selected>٣٠ سؤالاً (نموذج قياسي — ٢٠ دقيقة)</option>
+              <option value="60">٦٠ سؤالاً (اختبار شامل — ٤٠ دقيقة)</option>
+              <option value="100">١٠٠ سؤال (تحدي مكثف — ٦٠ دقيقة)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="e-type">تشكيلة الأسئلة</label>
+            <select id="e-type" class="field-control">
+              <option value="all">مختلط (اختيار من متعدد + صح وخطأ)</option>
+              <option value="mcq">اختيار من متعدد فقط</option>
+              <option value="tf">صح وخطأ فقط</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">ترتيب الخيارات</span>
+            <label class="toggle-check">
+              <input type="checkbox" id="e-shuffle-opts" checked>
+              <span>بعثرة الخيارات لمنع الحفظ الشكلي</span>
+            </label>
+          </div>
+
+          <div>
+            <button type="button" class="btn btn-primary" style="width:100%;" onclick="startMockExam()">
+              <i data-lucide="play" width="16" height="16" aria-hidden="true"></i>
+              بدء الاختبار الآن
+            </button>
+          </div>
+        </div>
+
+        <div id="exam-setup-error" class="feedback-strip is-wrong hidden" role="alert">
+          <div class="feedback-title">تعذّر بدء الاختبار</div>
+          <p class="feedback-body">يرجى تحديد فصل واحد على الأقل لتوليد الأسئلة.</p>
+        </div>
+      </div>
+
+      <!-- Active Exam Screen -->
+      <div id="exam-active" class="hidden">
+        <div class="exam-timer-bar" style="margin-bottom: var(--space-lg);">
+          <div style="display:flex; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
+            <span class="timer-readout" id="e-timer-display">
+              <i data-lucide="clock" width="18" height="18" aria-hidden="true"></i>
+              <span id="e-timer-text">20:00</span>
+            </span>
+            <span class="q-tag q-tag--num" id="e-progress-text">تمت الإجابة: 0 / 30</span>
+          </div>
+          <div class="nav-buttons">
+            <button type="button" class="btn btn-danger-ghost btn-sm" id="e-abort-btn" onclick="abortMockExam(this)">إلغاء الاختبار</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="submitMockExam()">تسليم وإنهاء الاختبار</button>
+          </div>
+        </div>
+
+        <div class="workspace-split">
+          <div class="question-stage">
+            <div class="question-head">
+              <div class="q-badges">
+                <span class="q-tag q-tag--primary" id="e-q-chapter"></span>
+                <span class="q-tag" id="e-q-type"></span>
+                <span class="q-tag q-tag--num" id="e-q-position"></span>
+              </div>
+              <button type="button" id="e-flag-btn" class="bookmark-btn" onclick="toggleExamFlag()">
+                <i data-lucide="flag" width="16" height="16" aria-hidden="true"></i>
+                <span id="e-flag-label">تعليم للمراجعة</span>
+              </button>
+            </div>
+
+            <h2 class="question-text" id="e-q-text"></h2>
+            <div class="options-list" id="e-options-list" role="radiogroup" aria-label="خيارات سؤال الاختبار"></div>
+
+            <div class="question-footer">
+              <div class="nav-buttons">
+                <button type="button" class="btn btn-ghost" id="e-prev-btn" onclick="stepExam(-1)">
+                  <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+                  السابق
+                </button>
+                <button type="button" class="btn btn-primary" id="e-next-btn" onclick="stepExam(1)">
+                  التالي
+                  <i data-lucide="arrow-left" width="16" height="16" aria-hidden="true"></i>
+                </button>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="submitMockExam()">تسليم الاختبار وعرض النتيجة</button>
+            </div>
+          </div>
+
+          <aside class="side-panel" aria-label="مؤشر أسئلة الاختبار">
+            <h3 class="side-title">
+              <span>ورقة الإجابة</span>
+              <span class="q-tag q-tag--num" id="e-map-count">0</span>
+            </h3>
+            <div class="q-map-grid" id="e-q-map"></div>
+            <div class="legend-row">
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--primary-container); border-color:var(--primary);"></span> مُجاب</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--background);"></span> فارغ</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--warning);"></span> معلّم</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Exam Results Screen -->
+      <div id="exam-results" class="hidden" style="display:flex; flex-direction:column; gap:var(--space-lg);">
+        <div class="exam-setup-panel">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+            <div>
+              <div class="kpi-label">نتيجة الاختبار التجريبي</div>
+              <h2 style="margin:var(--space-xs) 0 0 0; font-size:var(--display-size); font-weight:300;">
+                الدرجة: <strong id="e-res-score" style="font-family:'IBM Plex Mono',monospace;">0 / 30</strong>
+                (<span id="e-res-pct">0%</span>)
+              </h2>
+              <p id="e-res-verdict" style="margin:var(--space-xs) 0 0 0; color:var(--on-surface-variant);"></p>
+            </div>
+            <div class="nav-buttons">
+              <button type="button" class="btn btn-ghost" onclick="toggleExamMistakesOnly()" id="e-toggle-mistakes-btn">عرض الأخطاء فقط</button>
+              <button type="button" class="btn btn-primary" onclick="returnToExamSetup()">إنشاء اختبار جديد</button>
+            </div>
+          </div>
+
+          <div class="results-breakdown" id="e-res-chapters"></div>
+        </div>
+
+        <div id="e-res-review-list" class="bank-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== MODE 3: EXPLORER ==================== -->
+    <section id="view-explorer" class="hidden" aria-label="الإجابات مع الحل">
+      <div class="toolbar-panel" style="margin-bottom: var(--space-md);">
+        <div class="field-group" style="grid-column: span 2;">
+          <label class="field-label" for="x-search">ابحث عن السؤال وشاهد الإجابة الصحيحة والحل</label>
+          <input type="search" id="x-search" class="field-control" placeholder="مثال: PCB أو Deadlock أو طابور الاستعداد أو Round Robin…" oninput="renderExplorer()">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="x-chapter">الفصل</label>
+          <select id="x-chapter" class="field-control" onchange="renderExplorer()">
+            <option value="all">جميع الفصول</option>
+            <option value="3">الفصل ٣: العمليات</option>
+            <option value="4">الفصل ٤: الخيوط</option>
+            <option value="5">الفصل ٥: الجدولة</option>
+            <option value="6">الفصل ٦: الجمود</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="x-type">النوع</label>
+          <select id="x-type" class="field-control" onchange="renderExplorer()">
+            <option value="all">الكل</option>
+            <option value="mcq">اختيار من متعدد</option>
+            <option value="tf">صح وخطأ</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">مفاتيح الحل</span>
+          <label class="toggle-check">
+            <input type="checkbox" id="x-show-answers" checked onchange="renderExplorer()">
+            <span>إظهار الإجابات والشرح</span>
+          </label>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm); flex-wrap:wrap; gap:var(--space-sm);">
+        <span class="kpi-label" id="x-count-label">عرض ٢٣٠ سؤالاً</span>
+        <span class="kpi-label">يمكنك حفظ أي سؤال للعودة إليه في التدريب</span>
+      </div>
+
+      <div id="x-list" class="bank-list"></div>
+    </section>
+</div>
+
+  <api-shim></api-shim>
+  <script>
+    // ==================== COMPLETE QUESTION BANK (230 QUESTIONS) ====================
+    const CHAPTERS = {
+      3: { title: `الفصل ٣: إدارة العمليات`, short: `العمليات والـ PCB`, code: `CH-03` },
+      4: { title: `الفصل ٤: الخيوط وتعدد الخيوط`, short: `الخيوط والـ Threads`, code: `CH-04` },
+      5: { title: `الفصل ٥: جدولة المعالج`, short: `جدولة الـ CPU`, code: `CH-05` },
+      6: { title: `الفصل ٦: الجمود`, short: `الجمود Deadlocks`, code: `CH-06` }
+    };
+
+    const QUESTIONS = [
+      // ---------- CHAPTER 3: 60 MCQs ----------
+      { id: `c3-1`, ch: 3, num: 1, type: `mcq`, q: `كتلة السيطرة على العملية (PCB) في نظام التشغيل تمثل:`, opts: [`مساحة تخزين مؤقتة للملفات`, `تراكيب بيانات في النواة تحتوي على المعلومات اللازمة لإدارة عملية معينة`, `وحدة الإدخال والإخراج الرئيسية`, `نظام تشغيل مصغر`], ans: 1, exp: `كتلة التحكم في العملية (PCB) هي بنية بيانات داخل النواة تحتفظ بجميع المعلومات اللازمة لإدارة العملية مثل حالتها وعداد البرنامج والسجلات.` },
+      { id: `c3-2`, ch: 3, num: 2, type: `mcq`, q: `أي مما يلي لا يعتبر عادة جزءاً أساسياً مخزناً داخل كتلة السيطرة على العملية (PCB)؟`, opts: [`حالة العملية (State)`, `عداد البرنامج (Program Counter)`, `تصميم شاشة الحاسب (Monitor Design)`, `معلومات جدولة وحدة المعالجة المركزية (CPU-scheduling information)`], ans: 2, exp: `تخزّن PCB معلومات خاصة بالعملية وإدارتها كالحالة وعداد البرنامج والجدولة، ولا علاقة لها بتصميم شاشة الحاسب.` },
+      { id: `c3-3`, ch: 3, num: 3, type: `mcq`, q: `مؤشر عداد البرنامج (Program Counter) داخل كتلة السيطرة على العملية (PCB) يشير إلى:`, opts: [`عنوان الأمر القادم الذي سيتم تنفيذه في العملية`, `حجم الذاكرة المستخدمة بالكامل`, `اسم مستخدم الجهاز`, `تاريخ ووقت إنشاء العملية`], ans: 0, exp: `يشير عداد البرنامج دائماً إلى عنوان التعليمة التالية التي ستُنفّذ للعملية عند استئناف تشغيلها.` },
+      { id: `c3-4`, ch: 3, num: 4, type: `mcq`, q: `ماذا تعني حالة الاستعداد (Ready) للعملية؟`, opts: [`العملية قيد التنفيذ الفعلي في المعالج`, `العملية انتهت بنجاح`, `العملية جاهزة للتنفيذ وتنتظر دورها في الدخول للمعالج`, `العملية تنتظر حدوث حدث خارجي أو إدخال بيانات`], ans: 2, exp: `في حالة الاستعداد (Ready) تكون العملية جاهزة وموجودة في الذاكرة وتنتظر تخصيص المعالج لها.` },
+      { id: `c3-5`, ch: 3, num: 5, type: `mcq`, q: `في لحظة زمنية معينة، ما هو الحد الأقصى لعدد العمليات التي يمكن أن تكون في حالة "التشغيل" (Running) على معالج أحادي النواة (Single CPU)؟`, opts: [`عملية واحدة فقط`, `عمليتان`, `غير محدود`, `10 عمليات`], ans: 0, exp: `المعالج أحادي النواة لا يستطيع تنفيذ أكثر من عملية واحدة فعلياً في اللحظة نفسها، بينما تنتظر البقية في طوابير الاستعداد أو الانتظار.` },
+      { id: `c3-6`, ch: 3, num: 6, type: `mcq`, q: `متى تنتقل العملية من حالة التشغيل (Running) إلى حالة الانتظار (Waiting)؟`, opts: [`عندما تنتهي تماماً وتنغلق`, `عندما تطلب خدمة تتطلب انتظار حدث أو إدخال/إخراج`, `عندما ينفد وقتها المحدد وتعود لقائمة الاستعداد`, `عندما يتم حذف البرنامج من القرص الصلب`], ans: 1, exp: `تنتقل العملية من التشغيل إلى الانتظار عند طلب عملية I/O أو انتظار حدث معين لا يكتمل فوراً.` },
+      { id: `c3-7`, ch: 3, num: 7, type: `mcq`, q: `المسؤول الأول عن إدارة العمليات (إنشاء، إنهاء، جدولة) في نظام التشغيل هو:`, opts: [`المستخدم`, `المبرمج`, `نظام التشغيل (Operating System)`, `المتصفح`], ans: 2, exp: `يتولى نظام التشغيل إدارة دورة حياة العمليات بالكامل من إنشاء وجدولة وتبديل وإنهاء.` },
+      { id: `c3-8`, ch: 3, num: 8, type: `mcq`, q: `جدول الجدولة (Scheduling Queues) يحتوي على:`, opts: [`قائمة بكلمات المرور`, `طوابير العمليات في حالاتها المختلفة (مثل طوابير الاستعداد والانتظار)`, `قائمة أسماء الملفات المحذوفة`, `أسماء المستخدمين على الشبكة`], ans: 1, exp: `تنظم طوابير الجدولة العمليات حسب حالتها مثل طابور الاستعداد (Ready Queue) وطوابير الأجهزة (Device Queues).` },
+      { id: `c3-9`, ch: 3, num: 9, type: `mcq`, q: `العمليات التي تستهلك وقتاً طويلاً في إجراء الحسابات وتعتمد بشكل أساسي على المعالج تسمى:`, opts: [`I/O bound`, `CPU bound`, `File bound`, `Memory bound`], ans: 1, exp: `العمليات المرتبطة بالمعالج (CPU-bound) تقضي معظم وقتها في العمليات الحسابية داخل المعالج مع فترات إدخال وإخراج قليلة.` },
+      { id: `c3-10`, ch: 3, num: 10, type: `mcq`, q: `العمليات التي تقضي وقتاً طويلاً في انتظار عمليات الإدخال والإخراج تسمى:`, opts: [`CPU bound`, `I/O bound`, `Ready bound`, `Terminal bound`], ans: 1, exp: `العمليات المرتبطة بالإدخال والإخراج (I/O-bound) تقضي أغلب وقتها في انتظار الأجهزة والملفات أكثر من الحسابات.` },
+      { id: `c3-11`, ch: 3, num: 11, type: `mcq`, q: `نوع الجدولة الذي يتحكم في إدخال العمليات إلى نظام الذاكرة يسمى عادة بـ:`, opts: [`قصيرة المدة (Short-term scheduler)`, `متوسطة المدة (Medium-term scheduler)`, `طويلة المدة (Long-term scheduler)`, `الجدولة الفورية`], ans: 2, exp: `المجدول طويل المدة (Long-term scheduler) يختار العمليات من طابور المهام ويدخلها إلى الذاكرة الرئيسية وطابور الاستعداد.` },
+      { id: `c3-12`, ch: 3, num: 12, type: `mcq`, q: `المسؤول عن اختيار العمليات الجاهزة من الذاكرة لتنفيذها سريعاً بواسطة المعالج هو المجدول:`, opts: [`طويل المدة (Long-term)`, `قصير المدة (Short-term)`, `العشوائي`, `الدائم`], ans: 1, exp: `المجدول قصير المدة (CPU Scheduler) يختار العملية التالية من طابور الاستعداد لتنفيذها على المعالج.` },
+      { id: `c3-13`, ch: 3, num: 13, type: `mcq`, q: `عملية تبديل السياق (Context Switching) تتضمن:`, opts: [`إيقاف العملية الحالية وحفظ حالتها، ثم تحميل حالة العملية الجديدة لتنفيذها`, `إيقاف تشغيل الحاسب بالكامل`, `نقل الملفات بين القرص الصلب والفلاش ميموري`, `مسح الذاكرة العشوائية نهائياً`], ans: 0, exp: `عند تبديل السياق يحفظ النظام سياق العملية الحالية في الـ PCB ويحمل سياق العملية الجديدة المحفوظة لاستئنافها.` },
+      { id: `c3-14`, ch: 3, num: 14, type: `mcq`, q: `تُعرف عملية إنشاء عملية جديدة في أنظمة التشغيل (مثل نظام يونكس) غالباً بأمر أو دالة مثل:`, opts: [`fork()`, `delete()`, `close()`, `print()`], ans: 0, exp: `يُستخدم استدعاء النظام fork() في أنظمة يونكس ولينكس لإنشاء عملية ابنة جديدة من العملية الأب.` },
+      { id: `c3-15`, ch: 3, num: 15, type: `mcq`, q: `العملية التي لا تتأثر بالعمليات الأخرى ولا تؤثر عليها بشكل مباشر في تنفيذها تسمى:`, opts: [`عملية معلّقة (Suspended process)`, `عملية مستقلة (Independent process)`, `عملية متعاونة (Cooperating process)`, `عملية تالفة`], ans: 1, exp: `العملية المستقلة لا تشارك بيانات مع عمليات أخرى ولا تتأثر بسير تنفيذها.` },
+      { id: `c3-16`, ch: 3, num: 16, type: `mcq`, q: `العمليات التي يمكنها التأثر والتأثير بغيرها ومشاركة البيانات تسمى:`, opts: [`عمليات مستقلة`, `عمليات متعاونة (Cooperating processes)`, `عمليات وهمية`, `عمليات غير منتهية`], ans: 1, exp: `العمليات المتعاونة تتشارك البيانات أو تتواصل عبر الـ IPC لتسريع الحسابات أو تقسيم المهام.` },
+      { id: `c3-17`, ch: 3, num: 17, type: `mcq`, q: `من طرق الاتصال بين العمليات (IPC) في نظام التشغيل:`, opts: [`الذاكرة المشتركة (Shared memory) والرسائل العابرة (Message passing)`, `لوحة المفاتيح والشاشة`, `الطابعة والماسح الضوئي`, `التروس والبطاقات المثقبة`], ans: 0, exp: `يعتمد الاتصال بين العمليات (IPC) على نموذجين أساسيين: الذاكرة المشتركة وتمرير الرسائل.` },
+      { id: `c3-18`, ch: 3, num: 18, type: `mcq`, q: `في طريقة الاتصال باستخدام الذاكرة المشتركة (Shared memory):`, opts: [`يتم تبادل البيانات عن طريق حجز مساحة ذاكرة مشتركة تستطيع العمليات الوصول إليها`, `يتم إرسال الرسائل عبر الإنترنت حصراً`, `يتم منع العمليات نهائياً من تبادل البيانات`, `يتم تخزين البيانات في الطابعة`], ans: 0, exp: `تُنشأ منطقة ذاكرة مشتركة بين العمليات المتعاونة فتقرأ وتكتب فيها مباشرة بسرعة عالية.` },
+      { id: `c3-19`, ch: 3, num: 19, type: `mcq`, q: `في طريقة الاتصال عبر تمرير الرسائل (Message passing):`, opts: [`تتواصل العمليات عن طريق تبادل الرسائل فيما بينها من خلال نظام التشغيل`, `يتم توصيل الأسلاك بين الأجهزة`, `يتم تغيير نظام التشغيل تلقائياً`, `يتم مسح الذاكرة المؤقتة`], ans: 0, exp: `يوفر نظام التشغيل آليتي الإرسال والاستقبال (Send/Receive) لتبادل الرسائل دون مشاركة مساحة ذاكرة مباشرة.` },
+      { id: `c3-20`, ch: 3, num: 20, type: `mcq`, q: `المخزن المؤقت (Buffer) ذو الحجم غير المحدود (Unbounded-buffer):`, opts: [`يفرض حجماً ثابتاً لا يمكن تجاوزه`, `لا يضع حجماً أقصى لعدد العناصر التي يمكن تخزينها`, `يمنع كتابة أي بيانات جديدة`, `يلغي الذاكرة العشوائية`], ans: 1, exp: `في المخزن غير المحدود لا توجد سعة قصوى مفروضة، فلا يضطر المنتج للانتظار لإفراغ مساحة.` },
+      { id: `c3-21`, ch: 3, num: 21, type: `mcq`, q: `المخزن المؤقت (Buffer) ذو الحجم المحدود (Bounded-buffer):`, opts: [`يفترض حجماً ثابتاً ومحدداً للمخزن المؤقت`, `سعته لا نهائية`, `لا يستخدم في أنظمة الحاسب الحديثة`, `خاص بالطابعة وحدها`], ans: 0, exp: `المخزن المحدود له سعة ثابتة، مما قد يتطلب انتظار المنتج عند امتلائه وانتظار المستهلك عند فراغه.` },
+      { id: `c3-22`, ch: 3, num: 22, type: `mcq`, q: `ماذا يقصد بحالة التجديد (New) للعملية؟`, opts: [`العملية قيد الإنشاء ويتم تجهيزها للدخول للنظام`, `العملية انتهت تماماً`, `العملية معطلة للأبد`, `العملية في وضع السكون العميق`], ans: 0, exp: `حالة New هي المرحلة الابتدائية عند إنشاء العملية وقبل إدخالها إلى طابور الاستعداد.` },
+      { id: `c3-23`, ch: 3, num: 23, type: `mcq`, q: `عندما تنتهي العملية بنجاح أو تحدث مشكلة تؤدي لإيقافها، فإنها تنتقل إلى حالة:`, opts: [`الاستعداد (Ready)`, `التشغيل (Running)`, `الانتهاء (Terminated)`, `الانتظار (Waiting)`], ans: 2, exp: `عند إتمام التنفيذ أو الإنهاء الإجباري تنتقل العملية إلى حالة Terminated لتحرير مواردها.` },
+      { id: `c3-24`, ch: 3, num: 24, type: `mcq`, q: `ما هو الغرض الأساسي من تعدد البرمجة (Multiprogramming) في إدارة العمليات؟`, opts: [`إبقاء المعالج مشغولاً لأكبر وقت ممكن وزيادة كفاءة النظام`, `إبطاء سرعة الحاسب`, `تقليل حجم الذاكرة الصلبة`, `إلغاء دور نظام التشغيل`], ans: 0, exp: `يهدف تعدد البرمجة إلى وجود عملية جاهزة دائماً للتنفيذ حتى لا يبقى المعالج عاطلاً أثناء انتظار عمليات I/O.` },
+      { id: `c3-25`, ch: 3, num: 25, type: `mcq`, q: `لماذا تُعتبر عملية تبديل السياق (Context Switching) مكلفة أحياناً؟`, opts: [`لأنها تستهلك وقتاً وجهداً من المعالج في حفظ واسترجاع سجلات وحالة العمليات`, `لأنها تحرق المعالج`, `لأنها تتطلب شراء شاشة جديدة`, `لأنها تلغي الملفات الشخصية`], ans: 0, exp: `أثناء تبديل السياق لا ينجز المعالج عملاً مفيداً للمستخدم، بل يقضي الوقت في الحفظ والاسترجاع (Overhead).` },
+      { id: `c3-26`, ch: 3, num: 26, type: `mcq`, q: `أي من مكونات كتلة السيطرة على العملية (PCB) يحتفظ بمعلومات عن حدود الذاكرة وجداول الصفحات؟`, opts: [`معلومات إدارة الذاكرة (Memory-management information)`, `معلومات الحساب والملفات`, `حالة العملية`, `عداد البرنامج`], ans: 0, exp: `تضم معلومات إدارة الذاكرة سجلات الحدود وجداول الصفحات أو المقاطع المخصصة للعملية.` },
+      { id: `c3-27`, ch: 3, num: 27, type: `mcq`, q: `الطابور الذي تقف فيه العمليات المنتظرة لحدث معين (مثل انتهاء عملية إدخال) يسمى:`, opts: [`Device queue / Waiting queue`, `Ready queue`, `CPU queue`, `Job queue`], ans: 0, exp: `تنتظر العمليات التي تطلب جهاز إدخال أو إخراج في طابور الجهاز (Device Queue) أو طابور الانتظار.` },
+      { id: `c3-28`, ch: 3, num: 28, type: `mcq`, q: `الطابور الذي يضم العمليات الموجودة في الذاكرة الرئيسية وجاهزة للتنفيذ فور حصولها على المعالج يسمى:`, opts: [`Ready queue (طابور الاستعداد)`, `Waiting queue`, `Terminated queue`, `New queue`], ans: 0, exp: `طابور الاستعداد (Ready Queue) يحتوي على قائمة العمليات الجاهزة تماماً وتنتظر تخصيص المعالج.` },
+      { id: `c3-29`, ch: 3, num: 29, type: `mcq`, q: `ما هو دور المجدول متوسط المدة (Medium-term scheduler)؟`, opts: [`إدخال وإخراج العمليات من الذاكرة الرئيسية إلى الذاكرة الثانوية (Swapping)`, `طباعة المستندات`, `توصيل الإنترنت`, `تشغيل الفلاش ميموري`], ans: 0, exp: `يقوم المجدول متوسط المدة بعملية التبديل (Swapping) لتقليل درجة تعدد البرمجة وتخفيف الضغط على الذاكرة الرئيسية.` },
+      { id: `c3-30`, ch: 3, num: 30, type: `mcq`, q: `تُعرف العملية الابنة (Child Process) بأنها:`, opts: [`عملية يتم إنشاؤها بواسطة عملية أخرى تسمى العملية الأب (Parent Process)`, `ملف نصي عادي`, `برنامج خارجي غير مثبت`, `تحديث لنظام التشغيل`], ans: 0, exp: `تنشئ العمليات عمليات فرعية تُعرف بالعمليات الأبناء لتشكيل شجرة عمليات داخل النظام.` },
+      { id: `c3-31`, ch: 3, num: 31, type: `mcq`, q: `عندما تُنهي العملية الابنة عملها، فإن نظام التشغيل يقوم بما يلي:`, opts: [`إخطار العملية الأب بذلك وتمرير حالة الخروج لها`, `حذف نظام التشغيل بالكامل`, `إغلاق شاشة الحاسب الآلي`, `إعادة تشغيل الجهاز تلقائياً`], ans: 0, exp: `تستقبل العملية الأب حالة إنهاء العملية الابنة (Exit Status) عبر استدعاء مثل wait().` },
+      { id: `c3-32`, ch: 3, num: 32, type: `mcq`, q: `ما هو المقصود بالعملية الزومبي (Zombie Process) في نظم التشغيل؟`, opts: [`عملية انتهت ولكنها لا تزال تحتفظ بمدخل في جدول العمليات لأن الأب لم يقرأ حالتها بعد`, `عملية تعمل بسرعة فائقة جداً`, `عملية مصابة بفيروس خطير`, `عملية تم حذفها من القرص الصلب نهائياً`], ans: 0, exp: `تبقى العملية المنتهية في حالة Zombie مؤقتاً حتى تستدعي العملية الأب دالة wait() لقراءة حالة انتهائها.` },
+      { id: `c3-33`, ch: 3, num: 33, type: `mcq`, q: `ماذا يقصد بعملية إيقاف العملية (Process Suspension)؟`, opts: [`نقل العملية مؤقتاً من الذاكرة الرئيسية إلى القرص الثانوي لتفريغ مساحة`, `حذف العملية للأبد`, `تسريع تنفيذ العملية الضعيفة`, `تحديث برامج التشغيل`], ans: 0, exp: `يعني تعليق العملية إخراجها مؤقتاً إلى القرص الثانوي (Swapped out) وإعادتها عند توفر الذاكرة.` },
+      { id: `c3-34`, ch: 3, num: 34, type: `mcq`, q: `أي من أنظمة التشغيل التالية يُعرف بدعمه القوي للعمليات المتعددة وإدارة المهام المتقدمة؟`, opts: [`MS-DOS (في نسخته القديمة البسيطة أحادية المهام)`, `أنظمة التشغيل الحديثة مثل Linux و Windows`, `الآلة الحاسبة البسيطة`, `العداد الصيني (Abacus)`], ans: 1, exp: `تدعم أنظمة التشغيل الحديثة مثل Linux و Windows تعدد المهام وتعدد الخيوط وإدارة العمليات المتقدمة.` },
+      { id: `c3-35`, ch: 3, num: 35, type: `mcq`, q: `كيف يتعامل نظام التشغيل مع تعدد العمليات على معالج أحادي (Single CPU) بحيث يبدو للمستخدم أنها تعمل معاً؟`, opts: [`عن طريق التبديل السريع جداً بين العمليات (Multiplexing / Time sharing)`, `بتشغيلها في نفس أجزاء الثانية بدقة ميكانيكية`, `بتخصيص معالج مستقل لكل حرف`, `بمنع المستخدم من فتح أكثر من برنامج`], ans: 0, exp: `من خلال مشاركة الوقت (Time sharing) والتبديل السريع بين العمليات، يبدو للمستخدم أنها تعمل بالتوازي.` },
+      { id: `c3-36`, ch: 3, num: 36, type: `mcq`, q: `في حالة حدوث مقاطعة (Interrupt) أثناء تنفيذ عملية ما، ما أول ما يفعله نظام التشغيل؟`, opts: [`حفظ حالة السجلات وعداد البرنامج الحالي للعملية الحالية في كتلة السيطرة (PCB)`, `مسح ذاكرة الرام بالكامل`, `إغلاق التطبيق فوراً`, `تجاهل المقاطعة تماماً`], ans: 0, exp: `يحفظ النظام السجلات وعداد البرنامج للعملية الحالية داخل الـ PCB لضمان إمكانية استئنافها بدقة لاحقاً.` },
+      { id: `c3-37`, ch: 3, num: 37, type: `mcq`, q: `الاتصال المباشر (Direct Communication) بين العمليات يتطلب أن:`, opts: [`تقوم كل عملية بتحديد اسم العملية الأخرى صراحة للإرسال أو الاستقبال`, `يتم تخزين الرسالة في صندوق بريد عام`, `تتصل العمليات عبر شبكة الإنترنت العالمية فقط`, `لا توجد أي شروط للاتصال`], ans: 0, exp: `في الاتصال المباشر تُذكر هوية المرسل أو المستقبل صراحة في أوامر الإرسال والاستقبال.` },
+      { id: `c3-38`, ch: 3, num: 38, type: `mcq`, q: `الاتصال غير المباشر (Indirect Communication) بين العمليات يتم عبر:`, opts: [`صناديق البريد أو المنافذ (Mailboxes / Ports)`, `توصيل الكابلات المباشرة بين البرامج`, `كتابة الرسائل على ورق وطباعتها`, `مسجل المعالج مباشرة`], ans: 0, exp: `تُرسل الرسائل وتُستقبل عبر صناديق بريد أو منافذ مشتركة بدلاً من تسمية العمليات مباشرة.` },
+      { id: `c3-39`, ch: 3, num: 39, type: `mcq`, q: `الاتصال المتزامن (Synchronous Communication) يُعرف أيضاً بـ:`, opts: [`الحظر (Blocking)، حيث ينتظر المرسل والمستقبل حتى تتم عملية التسليم`, `الإرسال العشوائي بدون انتظار`, `الإلغاء التلقائي للرسائل`, `التباطؤ الملحوظ في الذاكرة`], ans: 0, exp: `الاتصال المتزامن (Blocking) يوقف العملية المرسلة أو المستقبلة حتى تكتمل عملية تسليم أو استلام الرسالة.` },
+      { id: `c3-40`, ch: 3, num: 40, type: `mcq`, q: `الاتصال غير المتزامن (Asynchronous Communication) يُعرف بـ:`, opts: [`عدم الحظر (Non-blocking)، حيث يرسل المرسل رسالته ويتابع عمله دون انتظار الاستلام الفوري`, `توقف النظام تماماً حتى يصل الرد`, `رفض استقبال أي بيانات نهائياً`, `الاعتماد على القرص الصلب فقط`], ans: 0, exp: `في الاتصال غير المتزامن (Non-blocking) يواصل المرسل تنفيذ مهامه مباشرة بعد إرسال الرسالة.` },
+      { id: `c3-41`, ch: 3, num: 41, type: `mcq`, q: `ما هو الهدف من استخدام الطوابير (Queues) في جدولة العمليات؟`, opts: [`تنظيم وترتيب العمليات المنتظرة للحصول على موارد النظام أو المعالج`, `زيادة الفيروسات في النظام`, `مسح الذاكرة المؤقتة بشكل عشوائي`, `إبطاء سرعة الطابعة`], ans: 0, exp: `تتيح الطوابير إدارة منظمة وعادلة للعمليات التي تنتظر المعالج أو وحدات الإدخال والإخراج.` },
+      { id: `c3-42`, ch: 3, num: 42, type: `mcq`, q: `أي من أنواع المجدولات الآتية يعتبر الأكثر تنفيذاً وتكراراً بحكم سرعة عمله؟`, opts: [`المجدول قصير المدة (Short-term scheduler)`, `المجدول طويل المدة (Long-term scheduler)`, `المجدول متوسط المدة (Medium-term scheduler)`, `مجدول الشاشة`], ans: 0, exp: `يعمل المجدول قصير المدة كل عدة أجزاء من الألف من الثانية لاختيار العملية التالية للمعالج.` },
+      { id: `c3-43`, ch: 3, num: 43, type: `mcq`, q: `عندما يطلب برنامج المستخدم تنفيذ عملية إدخال/إخراج، فإن حالته تتحول من:`, opts: [`Waiting إلى Running`, `Running إلى Waiting`, `New إلى Terminated`, `Terminated إلى Ready`], ans: 1, exp: `تغادر العملية حالة التشغيل إلى حالة الانتظار ريثما تكتمل عملية الإدخال والإخراج المطلوبة.` },
+      { id: `c3-44`, ch: 3, num: 44, type: `mcq`, q: `تسمى عملية إنهاء العملية بشكل إجباري (مثل إغلاق برنامج لا يتجاوب عبر مدير المهام):`, opts: [`Process Termination (أو Kill / Abort)`, `Process Creation`, `Context Switching`, `Swapping`], ans: 0, exp: `الإنهاء الإجباري للعملية (Abort / Kill) هو صورة من صور إنهاء العمليات عند تعطلها أو طلب الأب إيقافها.` },
+      { id: `c3-45`, ch: 3, num: 45, type: `mcq`, q: `أي من الآتي يُمثل وحدة العمل الأساسية في أنظمة مشاركة الوقت الحديثة؟`, opts: [`العملية (Process)`, `لوحة المفاتيح`, `كابل الشاشة`, `القرص المرن`], ans: 0, exp: `تُعد العملية (Process) وحدة العمل الأساسية التي يديرها نظام التشغيل ويخصص لها الموارد.` },
+      { id: `c3-46`, ch: 3, num: 46, type: `mcq`, q: `تتألف مساحة العنونة للعملية (Address Space) في الذاكرة عادة من عدة أقسام مثل:`, opts: [`كود البرنامج، البيانات، الكومة (Heap)، والمكدس (Stack)`, `الشاشة، الماوس، والسماعات`, `الملفات المحذوفة فقط`, `أسماء مستخدمي الشبكة`], ans: 0, exp: `تشتمل صورة العملية في الذاكرة على قسم النص (الكود)، البيانات العامة، الكومة للتخصيص الديناميكي، والمكدس.` },
+      { id: `c3-47`, ch: 3, num: 47, type: `mcq`, q: `ما هو دور الكومة (Heap) في مساحة عنوان العملية؟`, opts: [`تخصيص الذاكرة الديناميكية أثناء تشغيل البرنامج`, `حفظ أخطاء النظام الدائمة`, `تخزين اسم مستخدم الجهاز`, `التحكم في سرعة المروحة`], ans: 0, exp: `تنمو الكومة وتنكمش ديناميكياً أثناء التنفيذ لتلبية طلبات حجز الذاكرة مثل malloc أو new.` },
+      { id: `c3-48`, ch: 3, num: 48, type: `mcq`, q: `ما هو دور المكدس (Stack) في مساحة عنوان العملية؟`, opts: [`تخزين المتغيرات المحلية وعناوين العودة للدوال (Function return addresses)`, `حفظ صور سطح المكتب`, `تسريع الإنترنت`, `إدارة الأقراص الصلبة`], ans: 0, exp: `يحفظ المكدس (Stack) البيانات المؤقتة عند استدعاء الدوال مثل المعاملات والمتغيرات المحلية وعنوان العودة.` },
+      { id: `c3-49`, ch: 3, num: 49, type: `mcq`, q: `إذا تم إنشاء عدة عمليات فرعية من عملية أب واحدة، فإنها تُعتبر:`, opts: [`مرتبطة بهرمية العمليات (Process Tree)`, `برامج مستقلة تماماً لا علاقة لها بالأب`, `جزءاً من نظام الملفات الثابت`, `فيروسات تلقائية`], ans: 0, exp: `تتصل العمليات الأبناء بالأب في بنية شجرية تُسمى شجرة العمليات (Process Tree).` },
+      { id: `c3-50`, ch: 3, num: 50, type: `mcq`, q: `أي من الخيارات التالية يوضح بدقة العلاقة بين البرنامج (Program) والعملية (Process)؟`, opts: [`البرنامج كيان خامل (Passive) مخزّن على القرص، بينما العملية كيان نشط (Active) قيد التنفيذ في الذاكرة`, `البرنامج والعملية هما نفس الشيء تماماً`, `العملية هي الملف المكتوب على الورق، والبرنامج هو الشاشة`, `لا يوجد أي ارتباط بينهم`], ans: 0, exp: `البرنامج ملف تنفيذي ساكن على القرص، ويصبح عملية نشطة بمجرد تحميله في الذاكرة وبدء تنفيذه.` },
+      { id: `c3-51`, ch: 3, num: 51, type: `mcq`, q: `معلومات الحساب (Accounting information) في كتلة السيطرة على العملية (PCB) تتضمن:`, opts: [`كمية الوقت المستهلك في المعالج، والوقت الإجمالي، وأرقام الحسابات أو العمليات`, `أسماء الأصدقاء على وسائل التواصل`, `نوع بطاقة الشاشة`, `ألوان سطح المكتب`], ans: 0, exp: `تسجل معلومات المحاسبة استهلاك المعالج والزمن المنقضي وحدود الاستخدام الخاصة بكل عملية.` },
+      { id: `c3-52`, ch: 3, num: 52, type: `mcq`, q: `معلومات حماية الملفات والموارد (Files and protection information) في PCB تستخدم لـ:`, opts: [`تحديد صلاحيات الوصول للملفات والموارد المفتوحة من قبل العملية`, `تشفير الشاشة بالكامل`, `منع الفيروسات من الدخول للإنترنت`, `مسح القرص الصلب عند الأخطاء`], ans: 0, exp: `تضم الـ PCB قائمة بالملفات والأجهزة المخصصة للعملية ومستويات الصلاحيات المسموحة لها.` },
+      { id: `c3-53`, ch: 3, num: 53, type: `mcq`, q: `عندما يتم تعليق عملية مؤقتاً ونقلها إلى القرص الثانوي، فإن حالتها تسمى غالباً:`, opts: [`معلقة (Suspended)`, `سريعة جداً`, `نشطة دائماً`, `محذوفة نهائياً`], ans: 0, exp: `تصبح العملية معلقة (Suspended) عندما تُخرج من الذاكرة الرئيسية إلى التخزين الثانوي مؤقتاً.` },
+      { id: `c3-54`, ch: 3, num: 54, type: `mcq`, q: `ما المقصود بـ "تعدد المهام" (Multitasking) في نظم التشغيل الحديثة؟`, opts: [`قدرة النظام على تشغيل أكثر من عملية أو برنامج في نفس الوقت الظاهري للمستخدم`, `طباعة أكثر من ورقة في نفس الثانية`, `توصيل أكثر من فأرة بالجهاز`, `تشغيل الحاسب بدون كهرباء`], ans: 0, exp: `يتيح تعدد المهام للمستخدم التفاعل مع عدة برامج متزامنة عبر التبديل السريع بينها في المعالج.` },
+      { id: `c3-55`, ch: 3, num: 55, type: `mcq`, q: `أي من الآتي يُمثل ميزة رئيسية لاستخدام طوابير الانتظار (Waiting Queues) للأجهزة؟`, opts: [`تنظيم طلبات العمليات التي تحتاج إلى استخدام وحدات الإدخال والإخراج لحين دورها`, `إبطاء سرعة الأجهزة الملحقة`, `منع وصول أي بيانات جديدة للطابعة`, `إيقاف تشغيل لوحة المفاتيح`], ans: 0, exp: `بما أن عدة عمليات قد تطلب الجهاز نفسه، تضمن طوابير الانتظار تلبية الطلبات بانتظام دون تعارض.` },
+      { id: `c3-56`, ch: 3, num: 56, type: `mcq`, q: `المجدول الذي يتم استخدامه بشكل أقل تكراراً (لأنه يتحكم بالعمليات الجديدة المضافة للنظام ككل) هو:`, opts: [`المجدول طويل المدة (Long-term scheduler)`, `المجدول قصير المدة`, `مجدول الفأرة`, `مجدول الشاشة`], ans: 0, exp: `يعمل المجدول طويل المدة بوتيرة أبطأ بكثير (كل عدة ثوانٍ أو دقائق) عند دخول مهام جديدة فقط.` },
+      { id: `c3-57`, ch: 3, num: 57, type: `mcq`, q: `عند حدوث استجابة لحدث ما كانت تنتظره العملية في طابور الانتظار، فإنها تنتقل إلى:`, opts: [`طابور الاستعداد (Ready Queue)`, `حالة الانتهاء (Terminated)`, `القرص الصلب مباشرة`, `حالة التجديد (New)`], ans: 0, exp: `بعد اكتمال الإدخال/الإخراج أو الحدث المنتظر، تصبح العملية جاهزة وتنتقل فوراً إلى طابور الاستعداد.` },
+      { id: `c3-58`, ch: 3, num: 58, type: `mcq`, q: `ما هي المشكلة التي تحلها خوارزميات الاتصال بين العمليات (IPC)؟`, opts: [`تمكين العمليات المستقلة أو المتعاونة من تبادل البيانات والمزامنة بأمان`, `زيادة ارتفاع حرارة المعالج`, `تقليل سرعة الإنترنت ببطء شديد`, `منع فتح البرامج الجديدة`], ans: 0, exp: `توفّر آليات الـ IPC قنوات آمنة ومنظمة لتبادل البيانات وتنسيق التنفيذ بين العمليات.` },
+      { id: `c3-59`, ch: 3, num: 59, type: `mcq`, q: `في حالة المخزن المؤقت المحدود (Bounded-buffer)، ماذا يحدث إذا امتلأ المخزن؟`, opts: [`قد يضطر المنتج (Producer) للانتظار حتى يقوم المستهلك (Consumer) بإفراغ مساحة`, `يتم مسح الذاكرة بالكامل وتلف النظام`, `يعمل المخزن بشكل أسرع بدون حدود`, `يتوقف الحاسب عن العمل نهائياً للأبد`], ans: 0, exp: `عند امتلاء المخزن المحدود يتوقف المنتج مؤقتاً حتى يستهلك المستهلك عنصراً ويوفر مكاناً جديداً.` },
+      { id: `c3-60`, ch: 3, num: 60, type: `mcq`, q: `أي من الآتي يُمثل تعريفاً موجزاً لعملية التشغيل (Execution) داخل المعالج؟`, opts: [`جلب الأوامر المتتالية للعملية من الذاكرة وتنفيذها عبر وحدة المعالجة المركزية (CPU)`, `حفظ الصور على سطح المكتب`, `تنظيف الجهاز من الأتربة`, `توصيل الأسلاك الكهربائية بالشاشة`], ans: 0, exp: `تقوم دورة الجلب والتنفيذ بقراءة تعليمات العملية المتسلسلة من الذاكرة وتنفيذها داخل المعالج.` },
+
+      // ---------- CHAPTER 4: 50 MCQs + 10 T/F ----------
+      { id: `c4-1`, ch: 4, num: 1, type: `mcq`, q: `ماذا يُقصد بمفهوم Process في نظم التشغيل؟`, opts: [`جهاز إدخال`, `برنامج قيد التنفيذ`, `وحدة تخزين`, `لغة برمجة`], ans: 1, exp: `العملية (Process) هي برنامج في حالة تنفيذ نشط داخل الذاكرة الرئيسية.` },
+      { id: `c4-2`, ch: 4, num: 2, type: `mcq`, q: `ماذا يُقصد بمفهوم Thread؟`, opts: [`مجموعة من وحدات التخزين`, `مسار تنفيذ داخل العملية`, `نظام تشغيل كامل`, `جهاز إخراج`], ans: 1, exp: `الخيط (Thread) هو مسار تنفيذ مستقل وخفيف الوزن داخل العملية الواحدة.` },
+      { id: `c4-3`, ch: 4, num: 3, type: `mcq`, q: `أين توجد الخيوط (Threads)؟`, opts: [`خارج نظام التشغيل`, `داخل كل عملية`, `داخل القرص الصلب فقط`, `داخل وحدات الإدخال`], ans: 1, exp: `تعيش الخيوط وتعمل داخل العملية (Process)، وقد تضم العملية خيطاً واحداً أو عدة خيوط.` },
+      { id: `c4-4`, ch: 4, num: 4, type: `mcq`, q: `ما الوحدة الأساسية التي تستخدمها وحدة المعالجة المركزية لتنفيذ المهام وفقاً للفصل؟`, opts: [`Thread`, `File`, `Folder`, `Monitor`], ans: 0, exp: `تُعد الوحدة الأساسية لاستخدام وحدة المعالجة المركزية في الأنظمة متعددة الخيوط هي الخيط (Thread).` },
+      { id: `c4-5`, ch: 4, num: 5, type: `mcq`, q: `عند استدعاء برنامج جديد، يقوم نظام التشغيل بإنشاء:`, opts: [`مجلد جديد`, `عملية جديدة`, `قرص جديد`, `ذاكرة خارجية`], ans: 1, exp: `عند تشغيل برنامج يبدأ نظام التشغيل بإنشاء عملية جديدة وتخصيص الموارد اللازمة لها.` },
+      { id: `c4-6`, ch: 4, num: 6, type: `mcq`, q: `يمكن للعملية الواحدة أن تحتوي على:`, opts: [`خيط واحد فقط دائماً`, `عدة خيوط`, `قرصين فقط`, `برنامجين مستقلين فقط`], ans: 1, exp: `يمكن أن تحتوي العملية على خيط واحد (Single-threaded) أو عدة خيوط (Multi-threaded).` },
+      { id: `c4-7`, ch: 4, num: 7, type: `mcq`, q: `أي مما يلي يُعد من العناصر الخاصة بكل Thread؟`, opts: [`Program Counter`, `الشاشة`, `الطابعة`, `القرص الصلب`], ans: 0, exp: `يمتلك كل خيط عداد برنامج (Program Counter) ومجموعة سجلات ومكدساً (Stack) خاصاً به.` },
+      { id: `c4-8`, ch: 4, num: 8, type: `mcq`, q: `أي من العناصر التالية يشترك فيها عدد من الخيوط التابعة للعملية نفسها؟`, opts: [`Stack`, `Register`, `Code و Data`, `Program Counter`], ans: 2, exp: `تشترك خيوط العملية الواحدة في قسم الشيفرة (Code) والبيانات (Data) وموارد النظام كالملفات المفتوحة.` },
+      { id: `c4-9`, ch: 4, num: 9, type: `mcq`, q: `أي مما يلي يُعد من العناصر الخاصة بالخيط؟`, opts: [`Code`, `Data`, `Files`, `Stack`], ans: 3, exp: `يحتفظ كل خيط بمكدسه الخاص (Stack) لاستدعاءات الدوال ومتغيراته المحلية، بينما يتشارك Code و Data و Files.` },
+      { id: `c4-10`, ch: 4, num: 10, type: `mcq`, q: `ما العلاقة الصحيحة بين Process و Thread؟`, opts: [`الخيط جزء من العملية`, `العملية جزء من الخيط`, `لا توجد علاقة بينهما`, `كلاهما جهاز مادي`], ans: 0, exp: `الخيط هو وحدة تنفيذ فرعية تنتمي إلى العملية وتشترك في مواردها.` },
+      { id: `c4-11`, ch: 4, num: 11, type: `mcq`, q: `تنقسم العمليات من حيث عدد الخيوط إلى:`, opts: [`نوع واحد`, `نوعين`, `ثلاثة أنواع`, `أربعة أنواع`], ans: 1, exp: `تنقسم العمليات إلى نوعين: عمليات أحادية الخيط (Single-threaded) وعمليات متعددة الخيوط (Multi-threaded).` },
+      { id: `c4-12`, ch: 4, num: 12, type: `mcq`, q: `العملية Single Threaded تعني:`, opts: [`عملية تحتوي على خيط واحد`, `عملية تحتوي على عدة خيوط`, `عملية لا تحتوي على بيانات`, `عملية لا تستخدم المعالج`], ans: 0, exp: `العملية أحادية الخيط تنفذ مهمة واحدة في مسار تنفيذ وحيد في المرة الواحدة.` },
+      { id: `c4-13`, ch: 4, num: 13, type: `mcq`, q: `العملية Multi Threaded تعني:`, opts: [`عملية لا تعمل`, `عملية تحتوي على عدة خيوط`, `عملية تحتوي على ملف واحد`, `عملية تستخدم ذاكرة خارجية فقط`], ans: 1, exp: `تضم العملية متعددة الخيوط مسارين أو أكثر للتنفيذ في وقت واحد داخل نفس فضاء العناوين.` },
+      { id: `c4-14`, ch: 4, num: 14, type: `mcq`, q: `ما المقصود بالتزامن الحقيقي (True Concurrency)؟`, opts: [`تنفيذ المهام بالتتابع فقط`, `تنفيذ المهام في الوقت نفسه باستخدام أكثر من معالج`, `إيقاف جميع الخيوط`, `تنفيذ مهمة واحدة فقط`], ans: 1, exp: `يتحقق التوازي/التزامن الحقيقي عند وجود عدة معالجات أو أنوية تنفذ الخيوط فعلياً في اللحظة نفسها.` },
+      { id: `c4-15`, ch: 4, num: 15, type: `mcq`, q: `في حالة وجود معالج واحد، يتحقق التزامن الظاهري عن طريق:`, opts: [`حذف العمليات`, `التبديل السريع بين المهام`, `إيقاف نظام التشغيل`, `زيادة حجم القرص الصلب`], ans: 1, exp: `على معالج أحادي، يبدّل النظام بين الخيوط بسرعة عالية ليمنح المستخدم إحساس التنفيذ المتزامن.` },
+      { id: `c4-16`, ch: 4, num: 16, type: `mcq`, q: `أي مما يلي يُعد من مميزات استخدام Multi Threading؟`, opts: [`تقليل الاستجابة`, `زيادة زمن التنفيذ دائماً`, `رفع مستوى استجابة المستخدم`, `منع مشاركة الموارد`], ans: 2, exp: `رفع الاستجابة (Responsiveness) من أهم مزايا تعدد الخيوط إذ يستمر التطبيق في التفاعل حتى لو انشغل خيط آخر.` },
+      { id: `c4-17`, ch: 4, num: 17, type: `mcq`, q: `المقصود بمصطلح Responsiveness هو:`, opts: [`سرعة استجابة النظام للمستخدم`, `سعة القرص الصلب`, `حجم الذاكرة الخارجية`, `عدد الملفات`], ans: 0, exp: `تعني الاستجابة (Responsiveness) قدرة البرنامج على الرد السريع على مدخلات المستخدم دون تجمد.` },
+      { id: `c4-18`, ch: 4, num: 18, type: `mcq`, q: `من فوائد مشاركة الموارد بين الخيوط:`, opts: [`زيادة المساحة المحجوزة دائماً`, `تقليل استهلاك الموارد`, `منع تنفيذ البرامج`, `زيادة عدد الأقراص`], ans: 1, exp: `تتشارك الخيوط ذاكرة العملية وملفاتها تلقائياً، مما يقلل استهلاك الموارد مقارنة بإنشاء عمليات مستقلة.` },
+      { id: `c4-19`, ch: 4, num: 19, type: `mcq`, q: `لماذا يُعتبر إنشاء الخيوط أكثر اقتصاداً من إنشاء عمليات متعددة في بعض الحالات؟`, opts: [`لأنها تحتاج إلى موارد أقل`, `لأنها تحتاج إلى أجهزة إضافية`, `لأنها لا تستخدم المعالج`, `لأنها تلغي الذاكرة`], ans: 0, exp: `إنشاء الخيط لا يتطلب تخصيص مساحة عناوين جديدة بالكامل، مما يجعله أسرع وأقل كلفة في الذاكرة والزمن.` },
+      { id: `c4-20`, ch: 4, num: 20, type: `mcq`, q: `عند استخدام أكثر من معالج، يمكن للخيوط:`, opts: [`العمل بالتوازي`, `العمل على قرص واحد فقط`, `منع تنفيذ العمليات`, `إلغاء نظام التشغيل`], ans: 0, exp: `في الأنظمة متعددة المعالجات يمكن توزيع خيوط العملية الواحدة لتعمل بالتوازي الحقيقي على أنوية مختلفة.` },
+      { id: `c4-21`, ch: 4, num: 21, type: `mcq`, q: `ما الوظيفة الأساسية لمكتبة Thread Library؟`, opts: [`إنشاء وإدارة الخيوط`, `إدارة الطابعة فقط`, `حذف الملفات`, `إدارة وحدات التخزين`], ans: 0, exp: `توفر مكتبات الخيوط واجهات برمجية للمبرمجين لإنشاء الخيوط وإدارتها وتنسيقها.` },
+      { id: `c4-22`, ch: 4, num: 22, type: `mcq`, q: `ما عدد الطرق الأساسية لتطبيق مكتبة الخيوط المذكورة في الفصل؟`, opts: [`طريقة واحدة`, `طريقتان`, `ثلاث طرق`, `أربع طرق`], ans: 1, exp: `تُطبّق مكتبات الخيوط بطريقتين أساسيتين: على مستوى المستخدم بالكامل، أو بدعم على مستوى النواة.` },
+      { id: `c4-23`, ch: 4, num: 23, type: `mcq`, q: `في تنفيذ مكتبة الخيوط على مستوى المستخدم، توجد هياكل البيانات الخاصة بالمكتبة في:`, opts: [`مساحة المستخدم`, `القرص الصلب`, `الطابعة`, `وحدة الإدخال`], ans: 0, exp: `في مكتبات مستوى المستخدم تقع الشيفرة وهياكل البيانات كلها في مساحة المستخدم دون استدعاءات نظام.` },
+      { id: `c4-24`, ch: 4, num: 24, type: `mcq`, q: `في تنفيذ مكتبة الخيوط على مستوى النواة، توجد هياكل البيانات الخاصة بها في:`, opts: [`مساحة المستخدم`, `مساحة النواة`, `الذاكرة الخارجية فقط`, `وحدة الإخراج`], ans: 1, exp: `يدعم نظام التشغيل مكتبة مستوى النواة مباشرة، وتُخزن هياكل بياناتها في مساحة النواة.` },
+      { id: `c4-25`, ch: 4, num: 25, type: `mcq`, q: `أي من المكتبات التالية توفر إمكانية العمل على مستوى المستخدم أو مستوى النواة؟`, opts: [`POSIX Pthread`, `WIN32 فقط`, `Java فقط`, `DOS`], ans: 0, exp: `تُعد مكتبة POSIX Pthreads معياراً يمكن تطبيقه سواء على مستوى المستخدم أو على مستوى النواة.` },
+      { id: `c4-26`, ch: 4, num: 26, type: `mcq`, q: `مكتبة WIN32 تعمل على مستوى:`, opts: [`المستخدم فقط`, `النواة`, `التطبيقات المكتبية فقط`, `قواعد البيانات`], ans: 1, exp: `تُعد مكتبة خيوط Win32 في أنظمة ويندوز مكتبة على مستوى النواة (Kernel-level).` },
+      { id: `c4-27`, ch: 4, num: 27, type: `mcq`, q: `ما الغرض من User Threads؟`, opts: [`تقسيم البرامج من خلال المستخدم دون المرور المباشر بنواة النظام`, `تقسيم القرص الصلب`, `إنشاء أجهزة إدخال`, `إيقاف المعالج`], ans: 0, exp: `تُدار خيوط المستخدم في طبقة التطبيق أعلى النواة وتُنشأ وتُدار بسرعة دون تدخل النواة.` },
+      { id: `c4-28`, ch: 4, num: 28, type: `mcq`, q: `ما الأداة المستخدمة لإنشاء Kernel Threads؟`, opts: [`Library Function`, `System Call`, `Text Editor`, `File Manager`], ans: 1, exp: `تتطلب إدارة خيوط النواة استدعاءات نظام (System Calls) للتواصل مع نواة نظام التشغيل.` },
+      { id: `c4-29`, ch: 4, num: 29, type: `mcq`, q: `من أمثلة أنظمة التشغيل التي تدعم Kernel Threads وفقاً للفصل:`, opts: [`Linux`, `MS-DOS فقط`, `نظام الملفات FAT فقط`, `برنامج Word`], ans: 0, exp: `يدعم نظام Linux (وكذلك Windows و macOS) خيوط النواة مباشرة.` },
+      { id: `c4-30`, ch: 4, num: 30, type: `mcq`, q: `في نموذج Many-to-One يتم ربط:`, opts: [`خيط مستخدم واحد بعدة خيوط نواة`, `عدة خيوط مستخدم بخيط نواة واحد`, `كل خيط مستخدم بخيط نواة مستقل`, `عدة عمليات بقرص واحد`], ans: 1, exp: `يربط نموذج Many-to-One عدة خيوط على مستوى المستخدم بخيط نواة واحد فقط.` },
+      { id: `c4-31`, ch: 4, num: 31, type: `mcq`, q: `من عيوب نموذج Many-to-One:`, opts: [`إمكانية التنفيذ المتوازي الكامل`, `عدم إمكانية تنفيذ عدة خيوط بالتوازي`, `زيادة عدد المعالجات`, `عدم وجود خيوط مستخدم`], ans: 1, exp: `لأن النواة لا ترى سوى خيط واحد، تتوقف العملية كلها إذا قام خيط باستدعاء محظور، ولا تستفيد من تعدد المعالجات.` },
+      { id: `c4-32`, ch: 4, num: 32, type: `mcq`, q: `في نموذج One-to-One يتم ربط:`, opts: [`كل خيط مستخدم بخيط نواة خاص به`, `عدة خيوط مستخدم بخيط نواة واحد`, `جميع الخيوط بعملية واحدة فقط دون نواة`, `خيط واحد بعدة أقراص`], ans: 0, exp: `يخصص نموذج One-to-One خيط نواة مقابل كل خيط مستخدم، مما يتيح توازي التنفيذ.` },
+      { id: `c4-33`, ch: 4, num: 33, type: `mcq`, q: `ما الميزة الأساسية لنموذج One-to-One؟`, opts: [`منع التوازي`, `إمكانية تنفيذ الخيوط بالتوازي`, `تقليل عدد الخيوط إلى واحد`, `إلغاء دور النواة`], ans: 1, exp: `يتيح هذا النموذج تنفيذ خيوط متعددة بالتوازي على معالجات متعددة واستمرار العمل عند توقف أحد الخيوط.` },
+      { id: `c4-34`, ch: 4, num: 34, type: `mcq`, q: `من مشكلات نموذج One-to-One:`, opts: [`زيادة الضغط على نواة النظام عند إنشاء خيوط كثيرة`, `عدم وجود خيوط مستخدم`, `عدم وجود خيوط نواة`, `عدم إمكانية إنشاء عمليات`], ans: 0, exp: `إنشاء خيط مستخدم يتطلب إنشاء خيط نواة مقابل له، مما يفرض عبئاً على أداء النظام عند كثرة الخيوط.` },
+      { id: `c4-35`, ch: 4, num: 35, type: `mcq`, q: `في نموذج Many-to-Many يتم ربط:`, opts: [`عدة خيوط مستخدم بعدد مساوٍ أو أقل من خيوط النواة`, `خيط مستخدم واحد بخيط نواة واحد فقط`, `عدة خيوط مستخدم بخيط نواة واحد دائماً`, `عملية واحدة بعدة أقراص`], ans: 0, exp: `يوزع نموذج Many-to-Many خيوط المستخدم المتعددة على عدد أصغر أو مساوٍ من خيوط النواة.` },
+      { id: `c4-36`, ch: 4, num: 36, type: `mcq`, q: `أي النماذج التالية يجمع بين خصائص نموذج Many-to-Many ونموذج آخر؟`, opts: [`Many-to-One`, `One-to-One`, `Two-Level Model`, `Single Threaded`], ans: 2, exp: `يسمح النموذج ثنائي المستوى (Two-Level Model) بربط Many-to-Many مع إمكانية ربط خيط مستخدم محدد بخيط نواة مستقل.` },
+      { id: `c4-37`, ch: 4, num: 37, type: `mcq`, q: `ما وظيفة LWP؟`, opts: [`ربط خيوط المستخدم بخيوط النواة`, `حذف العمليات`, `تخزين الملفات`, `إدارة الطابعة`], ans: 0, exp: `تعمل العملية خفيفة الوزن (LWP) كمعالج افتراضي وسيط يربط مكتبة خيوط المستخدم بخيوط النواة.` },
+      { id: `c4-38`, ch: 4, num: 38, type: `mcq`, q: `ما المقصود بـ Thread Pool؟`, opts: [`مجموعة محددة مسبقاً من الخيوط الجاهزة للاستخدام`, `مجموعة من الأقراص`, `مجموعة من الملفات المحذوفة`, `نوع من المعالجات`], ans: 0, exp: `تُنشأ مجموعة من الخيوط عند بدء التشغيل وتبقى منتظرة لتلقي المهام وتنفيذها فوراً.` },
+      { id: `c4-39`, ch: 4, num: 39, type: `mcq`, q: `لماذا تم استخدام Thread Pool؟`, opts: [`لتقليل تكلفة إنشاء خيط جديد لكل طلب`, `لزيادة استهلاك الذاكرة`, `لإيقاف تنفيذ البرامج`, `لمنع تعدد المهام`], ans: 0, exp: `إعادة استخدام خيوط جاهزة أسرع من إنشاء خيط وتدميره مع كل طلب، كما يحد من عدد الخيوط الكلي.` },
+      { id: `c4-40`, ch: 4, num: 40, type: `mcq`, q: `بعد انتهاء الخيط من تنفيذ الطلب في Thread Pool فإنه:`, opts: [`يتم حذفه دائماً`, `يعود إلى المجموعة لانتظار طلب جديد`, `يغلق نظام التشغيل`, `يتحول إلى ملف`], ans: 1, exp: `لا يُدمّر الخيط بعد إنجاز المهمة، بل يعود إلى المسبح (Pool) في انتظار طلب آخر.` },
+      { id: `c4-41`, ch: 4, num: 41, type: `mcq`, q: `من عيوب إنشاء خيط جديد لكل عميل:`, opts: [`استهلاك وقت المعالج والذاكرة`, `تقليل استهلاك الموارد`, `زيادة سرعة النظام دائماً`, `منع استخدام المعالج`], ans: 0, exp: `إنشاء خيوط بلا حد قد يستنزف موارد النظام ويستهلك وقت المعالج في التخصيص والتدمير المتكرر.` },
+      { id: `c4-42`, ch: 4, num: 42, type: `mcq`, q: `أي مما يلي يؤثر في تحديد حجم Thread Pool؟`, opts: [`عدد وحدات CPU`, `حجم الذاكرة`, `عدد الطلبات المتوقعة`, `جميع ما سبق`], ans: 3, exp: `يُضبط عدد خيوط المسبح بناءً على عدد المعالجات المتاحة والذاكرة المتوفرة وحجم الطلبات المتوقع.` },
+      { id: `c4-43`, ch: 4, num: 43, type: `mcq`, q: `ما المقصود بـ LWP؟`, opts: [`Lightweight Process`, `Large Working Program`, `Local Windows Program`, `Logical Word Processing`], ans: 0, exp: `يرمز LWP إلى Lightweight Process أي العملية خفيفة الوزن الوسيطة بين خيوط المستخدم والنواة.` },
+      { id: `c4-44`, ch: 4, num: 44, type: `mcq`, q: `يعمل LWP كوسيط بين:`, opts: [`User Threads و Kernel Threads`, `الملفات والمجلدات`, `الشاشة والطابعة`, `الذاكرة والقرص فقط`], ans: 0, exp: `يُستخدم LWP في أنظمة Many-to-Many و Two-Level للربط بين خيوط المستخدم وخيوط النواة.` },
+      { id: `c4-45`, ch: 4, num: 45, type: `mcq`, q: `ما المقصود بـ Signal Handling؟`, opts: [`معالجة الإشارات التي تُرسل إلى العملية`, `معالجة الصور`, `إدارة الملفات`, `تخزين البيانات`], ans: 0, exp: `تُستخدم معالجة الإشارات لاستلام التنبيهات المرسلة إلى العملية عند وقوع أحداث معينة والتعامل معها.` },
+      { id: `c4-46`, ch: 4, num: 46, type: `mcq`, q: `تُستخدم الإشارات في نظام UNIX من أجل:`, opts: [`إعطاء تنبيه للعملية عند حدوث أمر معين`, `زيادة حجم الشاشة`, `إنشاء ملفات جديدة فقط`, `زيادة سرعة القرص الصلب`], ans: 0, exp: `تنبّه الإشارات العملية بحدوث حدث معين سواء كان خطأً داخلياً أو أمراً خارجياً من المستخدم.` },
+      { id: `c4-47`, ch: 4, num: 47, type: `mcq`, q: `الإشارة Synchronous Signal تنتج عادةً بسبب:`, opts: [`حدث داخل العملية نفسها`, `ضغط المستخدم على لوحة المفاتيح فقط`, `فصل الشاشة`, `تشغيل الطابعة`], ans: 0, exp: `تنشأ الإشارات المتزامنة نتيجة تنفيذ العملية نفسها لتعليمة مخالفة مثل القسمة على صفر أو وصول غير قانوني للذاكرة.` },
+      { id: `c4-48`, ch: 4, num: 48, type: `mcq`, q: `أي مما يلي يُعد مثالاً على Asynchronous Signal؟`, opts: [`القسمة على صفر`, `الدخول غير المسموح إلى الذاكرة`, `الضغط على Ctrl + C`, `تنفيذ عملية حسابية`], ans: 2, exp: `تأتي الإشارة غير المتزامنة من مصدر خارجي للعملية مثل مقاطعة المستخدم بالضغط على Ctrl + C.` },
+      { id: `c4-49`, ch: 4, num: 49, type: `mcq`, q: `ما وظيفة Context Switch؟`, opts: [`حفظ واستعادة حالة المعالج عند الانتقال بين الخيوط`, `حذف جميع العمليات`, `زيادة مساحة القرص`, `إنشاء مجلدات جديدة`], ans: 0, exp: `يحفظ مبدّل السياق حالة الخيط أو العملية الحالية ويستعيد حالة التالي ليتمكن من استئناف التنفيذ.` },
+      { id: `c4-50`, ch: 4, num: 50, type: `mcq`, q: `عند حدوث Context Switch بين خيطين ينتميان إلى العملية نفسها:`, opts: [`يجب تغيير فضاء العناوين`, `لا نحتاج إلى تغيير فضاء العناوين`, `يجب حذف العملية`, `يجب إعادة تشغيل الجهاز`], ans: 1, exp: `لأن خيوط العملية الواحدة تتشارك نفس مساحة العناوين، يكون تبديل السياق بينها أسرع وأخف من التبديل بين عمليتين.` },
+
+      // Ch 4 True / False (10 questions)
+      { id: `c4-tf1`, ch: 4, num: 1, type: `tf`, q: `الخيط وحدة تنفيذ متزامنة داخل العملية.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، الخيط هو مسار تنفيذ متزامن داخل العملية الواحدة.` },
+      { id: `c4-tf2`, ch: 4, num: 2, type: `tf`, q: `يمكن أن تحتوي العملية الواحدة على أكثر من خيط.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، تدعم أنظمة التشغيل الحديثة احتواء العملية على عدة خيوط (Multithreading).` },
+      { id: `c4-tf3`, ch: 4, num: 3, type: `tf`, q: `تشترك الخيوط التابعة للعملية الواحدة في الموارد والبيانات الخاصة بها.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، تشترك الخيوط في الكود والبيانات والملفات المفتوحة للعملية.` },
+      { id: `c4-tf4`, ch: 4, num: 4, type: `tf`, q: `لا يمكن أن تحتوي العملية الواحدة إلا على خيط واحد فقط في جميع الأنظمة.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 1, exp: `خطأ؛ يمكن أن تحتوي العملية الواحدة على عدة خيوط (Multi-threaded Process).` },
+      { id: `c4-tf5`, ch: 4, num: 5, type: `tf`, q: `تنقسم الخيوط إلى خيوط مستوى المستخدم وخيوط مستوى النواة.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، هناك خيوط مستوى المستخدم (User Threads) وخيوط مستوى النواة (Kernel Threads).` },
+      { id: `c4-tf6`, ch: 4, num: 6, type: `tf`, q: `تُدار خيوط مستوى المستخدم بواسطة نظام التشغيل مباشرةً دون مكتبة خيوط.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 1, exp: `خطأ؛ تُدار خيوط مستوى المستخدم بواسطة مكتبة الخيوط في مساحة المستخدم، وليس نظام التشغيل مباشرة.` },
+      { id: `c4-tf7`, ch: 4, num: 7, type: `tf`, q: `يربط نموذج Many-to-One عدة خيوط مستخدم بخيط نواة واحد.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، كل خيوط المستخدم في هذا النموذج ترتبط بخيط نواة وحيد.` },
+      { id: `c4-tf8`, ch: 4, num: 8, type: `tf`, q: `يساعد Thread Pool على تقليل تكلفة إنشاء الخيوط المتكررة.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، إعادة استخدام الخيوط الجاهزة في المسبح يقلل زمن واستهلاك الإنشاء المتكرر.` },
+      { id: `c4-tf9`, ch: 4, num: 9, type: `tf`, q: `يُستخدم LWP كوسيط للربط بين خيوط المستخدم وخيوط النواة.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، تعمل العملية خفيفة الوزن (LWP) كوسيط ربط بين المستويين.` },
+      { id: `c4-tf10`, ch: 4, num: 10, type: `tf`, q: `لا تؤثر عملية Context Switch على أداء النظام ولا تستهلك وقتاً من المعالج.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 1, exp: `خطأ؛ تؤثر عملية تبديل السياق (Context Switch) على أداء النظام وتستهلك وقتاً من المعالج في حفظ واسترجاع الحالة.` },
+
+      // ---------- CHAPTER 5: 30 MCQs + 30 T/F ----------
+      { id: `c5-1`, ch: 5, num: 1, type: `mcq`, q: `ما المقصود بجدولة وحدة المعالجة المركزية (CPU Scheduling)؟`, opts: [`تنظيم عملية تخزين البيانات`, `اختيار العملية التي ستحصل على المعالج للتنفيذ`, `إدارة الملفات`, `زيادة حجم الذاكرة`], ans: 1, exp: `جدولة المعالج هي الآلية التي تحدد أي عملية من طابور الاستعداد ستُمنح وحدة المعالجة المركزية للتنفيذ.` },
+      { id: `c5-2`, ch: 5, num: 2, type: `mcq`, q: `ما الهدف الأساسي من جدولة المعالج؟`, opts: [`تقليل كفاءة المعالج`, `تحسين استخدام وحدة المعالجة المركزية`, `زيادة وقت الانتظار`, `إيقاف العمليات`], ans: 1, exp: `تسعى الجدولة إلى رفع استغلال المعالج (CPU Utilization) وتحقيق أفضل إنتاجية وأقل زمن انتظار واستجابة.` },
+      { id: `c5-3`, ch: 5, num: 3, type: `mcq`, q: `ما المقصود بـ Ready Queue؟`, opts: [`قائمة العمليات التي انتهى تنفيذها`, `قائمة العمليات التي تنتظر الحصول على المعالج`, `قائمة الملفات`, `قائمة الأجهزة المتصلة`], ans: 1, exp: `طابور الاستعداد (Ready Queue) يضم العمليات الجاهزة الموجودة في الذاكرة بانتظار دورها في المعالج.` },
+      { id: `c5-4`, ch: 5, num: 4, type: `mcq`, q: `أي مما يلي يُعد من معايير تقييم خوارزميات الجدولة؟`, opts: [`CPU Utilization`, `حجم الشاشة`, `سرعة الطابعة`, `سعة القرص فقط`], ans: 0, exp: `تشمل معايير الجدولة استغلال المعالج (CPU Utilization) والإنتاجية وزمن الدوران وزمن الانتظار وزمن الاستجابة.` },
+      { id: `c5-5`, ch: 5, num: 5, type: `mcq`, q: `ماذا تعني CPU Utilization؟`, opts: [`نسبة الوقت الذي يكون فيه المعالج مشغولاً`, `عدد الملفات المخزنة`, `حجم الذاكرة`, `عدد المستخدمين`], ans: 0, exp: `يقيس هذا المعيار مدى انشغال المعالج بتنفيذ العمليات المفيدة بدلاً من بقائه خاملاً.` },
+      { id: `c5-6`, ch: 5, num: 6, type: `mcq`, q: `ماذا يعني Throughput في جدولة المعالج؟`, opts: [`عدد العمليات التي يتم إنجازها خلال وحدة زمنية`, `زمن انتظار العملية`, `زمن تنفيذ التعليمة الواحدة`, `حجم الذاكرة المستخدمة`], ans: 0, exp: `الإنتاجية (Throughput) هي معدل العمليات المكتملة في الثانية أو الدقيقة.` },
+      { id: `c5-7`, ch: 5, num: 7, type: `mcq`, q: `ماذا يُقصد بـ Turnaround Time؟`, opts: [`الزمن الذي تقضيه العملية في قائمة الانتظار فقط`, `الزمن الكلي من وصول العملية حتى انتهاء تنفيذها`, `زمن استخدام القرص`, `زمن تشغيل النظام`], ans: 1, exp: `زمن الدوران (Turnaround Time) هو مجموع أزمنة الانتظار والتنفيذ والإدخال/الإخراج من لحظة إرسال العملية حتى اكتمالها.` },
+      { id: `c5-8`, ch: 5, num: 8, type: `mcq`, q: `ماذا يُقصد بـ Waiting Time؟`, opts: [`الزمن الذي تقضيه العملية في انتظار المعالج`, `الزمن الكلي لتنفيذ العملية`, `زمن إدخال البيانات`, `زمن إيقاف الحاسب`], ans: 0, exp: `زمن الانتظار (Waiting Time) هو مجموع الفترات التي قضتها العملية في طابور الاستعداد دون تنفيذ.` },
+      { id: `c5-9`, ch: 5, num: 9, type: `mcq`, q: `ماذا يُقصد بـ Response Time؟`, opts: [`الزمن حتى ظهور أول استجابة للعملية`, `الزمن اللازم لحذف العملية`, `الزمن اللازم لتخزين البيانات`, `الزمن الكلي لإغلاق النظام`], ans: 0, exp: `في الأنظمة التفاعلية، يقيس زمن الاستجابة الفترة من تقديم الطلب حتى صدور أول رد وليس حتى الانتهاء الكامل.` },
+      { id: `c5-10`, ch: 5, num: 10, type: `mcq`, q: `أي من المعايير التالية يُفضل تقليله في معظم خوارزميات الجدولة؟`, opts: [`CPU Utilization`, `Throughput`, `Waiting Time`, `عدد العمليات المنجزة`], ans: 2, exp: `نسعى لتعظيم الاستغلال والإنتاجية، وتقليل زمن الانتظار وزمن الدوران وزمن الاستجابة.` },
+      { id: `c5-11`, ch: 5, num: 11, type: `mcq`, q: `ما المقصود بخوارزمية FCFS؟`, opts: [`أقصر عملية أولاً`, `أول عملية تصل تُنفذ أولاً`, `أعلى أولوية أولاً`, `تنفيذ العمليات عشوائياً`], ans: 1, exp: `تعتمد خوارزمية First-Come, First-Served على خدمة العمليات وفق ترتيب وصولها إلى طابور الاستعداد.` },
+      { id: `c5-12`, ch: 5, num: 12, type: `mcq`, q: `تعتمد خوارزمية FCFS على أي نوع من هياكل البيانات؟`, opts: [`Stack`, `Queue`, `Tree`, `Graph`], ans: 1, exp: `تُدار خوارزمية FCFS ببساطة عبر بنية الطابور (FIFO Queue).` },
+      { id: `c5-13`, ch: 5, num: 13, type: `mcq`, q: `ما أحد العيوب الرئيسية لخوارزمية FCFS؟`, opts: [`سهولة تنفيذها`, `حدوث تأثير القافلة (Convoy Effect)`, `عدم الحاجة إلى طابور`, `عدم تنفيذ العمليات`], ans: 1, exp: `يؤدي وصول عملية طويلة أولاً إلى تعطيل العمليات القصيرة خلفها، وهو ما يُعرف بتأثير القافلة.` },
+      { id: `c5-14`, ch: 5, num: 14, type: `mcq`, q: `ما المقصود بتأثير القافلة (Convoy Effect)؟`, opts: [`انتظار العمليات القصيرة خلف عملية طويلة`, `تنفيذ جميع العمليات في وقت واحد`, `حذف العمليات من الذاكرة`, `زيادة سرعة المعالج`], ans: 0, exp: `تأثير القافلة يعني انخفاض متوسط الأداء بسبب انتظار عدة عمليات سريعة لانتهاء عملية واحدة بطيئة تسيطر على المعالج.` },
+      { id: `c5-15`, ch: 5, num: 15, type: `mcq`, q: `تعتمد خوارزمية SJF على:`, opts: [`أولوية وصول العملية`, `اختيار العملية ذات أقصر وقت تنفيذ للمعالج`, `اختيار العملية الأكبر حجماً`, `الاختيار العشوائي`], ans: 1, exp: `تمنح خوارزمية Shortest-Job-First المعالج للعملية صاحبة أقصر مدة تنفيذ تالية (CPU Burst).` },
+      { id: `c5-16`, ch: 5, num: 16, type: `mcq`, q: `ما الميزة الأساسية لخوارزمية SJF؟`, opts: [`تقليل متوسط وقت الانتظار`, `زيادة وقت الانتظار`, `عدم الحاجة إلى معرفة وقت التنفيذ`, `منع تنفيذ العمليات القصيرة`], ans: 0, exp: `تُعد خوارزمية SJF مثالية في إعطاء أقل متوسط زمن انتظار ممكن لمجموعة عمليات معينة.` },
+      { id: `c5-17`, ch: 5, num: 17, type: `mcq`, q: `ما أحد العيوب المحتملة لخوارزمية SJF؟`, opts: [`حدوث Starvation للعمليات الطويلة`, `عدم استخدام المعالج`, `عدم وجود عمليات قصيرة`, `إلغاء جميع العمليات`], ans: 0, exp: `إذا استمر تدفق عمليات قصيرة جديدة، فقد تتأخر العمليات الطويلة إلى ما لا نهاية (المجاعة Starvation).` },
+      { id: `c5-18`, ch: 5, num: 18, type: `mcq`, q: `ما المقصود بـ Priority Scheduling؟`, opts: [`تنفيذ العمليات حسب ترتيب وصولها فقط`, `تنفيذ العمليات حسب الأولوية`, `تنفيذ العمليات حسب حجم الذاكرة`, `تنفيذ العمليات عشوائياً`], ans: 1, exp: `ترتبط كل عملية برقم أولوية، ويحصل صاحب الأولوية الأعلى على المعالج أولاً.` },
+      { id: `c5-19`, ch: 5, num: 19, type: `mcq`, q: `في Priority Scheduling، ماذا يحدث للعملية ذات الأولوية الأعلى؟`, opts: [`تنتظر دائماً`, `تحصل على المعالج قبل العمليات الأقل أولوية وفقاً لقواعد الجدولة`, `يتم حذفها`, `تنتقل إلى القرص`], ans: 1, exp: `يُخصّص المعالج للعملية ذات الأولوية القصوى قبل غيرها؛ وعند التساوي تُستخدم FCFS عادةً.` },
+      { id: `c5-20`, ch: 5, num: 20, type: `mcq`, q: `ما المقصود بمشكلة Starvation؟`, opts: [`حصول العملية على المعالج باستمرار`, `انتظار عملية لفترة طويلة دون الحصول على المعالج`, `انتهاء جميع العمليات`, `زيادة سرعة المعالج`], ans: 1, exp: `المجاعة (Starvation) هي حرمان العمليات ذات الأولوية المنخفضة أو الطويلة من التنفيذ لفترة غير محدودة.` },
+      { id: `c5-21`, ch: 5, num: 21, type: `mcq`, q: `ما التقنية المستخدمة لمعالجة مشكلة Starvation؟`, opts: [`Aging`, `Deleting`, `Formatting`, `Loading`], ans: 0, exp: `تقنية التعتيق (Aging) ترفع أولوية العملية المنتظرة تدريجياً مع مرور الزمن لضمان تنفيذها.` },
+      { id: `c5-22`, ch: 5, num: 22, type: `mcq`, q: `ما المقصود بخوارزمية Round Robin؟`, opts: [`إعطاء كل عملية فترة زمنية محددة من المعالج`, `تنفيذ العملية الأطول أولاً`, `تنفيذ العمليات حسب حجم الذاكرة`, `إلغاء العمليات ذات الأولوية المنخفضة`], ans: 0, exp: `صُممت Round Robin لأنظمة مشاركة الوقت، حيث تأخذ كل عملية شريحة زمنية (Time Quantum) بالتناوب.` },
+      { id: `c5-23`, ch: 5, num: 23, type: `mcq`, q: `ماذا يُسمى الزمن المحدد لكل عملية في خوارزمية Round Robin؟`, opts: [`Waiting Time`, `Time Quantum`, `Turnaround Time`, `Burst Time`], ans: 1, exp: `الفترة الزمنية الدورية الممنوحة لكل عملية تُعرف بـ Time Quantum أو Time Slice.` },
+      { id: `c5-24`, ch: 5, num: 24, type: `mcq`, q: `ماذا يحدث إذا كانت قيمة Time Quantum كبيرة جداً؟`, opts: [`تصبح Round Robin أقرب إلى FCFS`, `تصبح Round Robin أقرب إلى SJF`, `تتوقف جميع العمليات`, `يتم إلغاء قائمة الانتظار`], ans: 0, exp: `إذا كان Time Quantum أكبر من مدة تنفيذ العمليات، تنهي كل عملية عملها دفعة واحدة مثل FCFS.` },
+      { id: `c5-25`, ch: 5, num: 25, type: `mcq`, q: `ماذا يحدث إذا كانت قيمة Time Quantum صغيرة جداً؟`, opts: [`يقل عدد عمليات تبديل السياق`, `يزداد عدد عمليات تبديل السياق (Context Switching)`, `يتوقف المعالج`, `تختفي العمليات من قائمة الانتظار`], ans: 1, exp: `صغر الشريحة الزمنية جداً يضاعف عمليات تبديل السياق ويرفع العبء الإداري على المعالج.` },
+      { id: `c5-26`, ch: 5, num: 26, type: `mcq`, q: `ما المقصود بـ Preemptive Scheduling؟`, opts: [`لا يمكن مقاطعة العملية أثناء التنفيذ`, `يمكن إيقاف العملية مؤقتاً ومنح المعالج لعملية أخرى`, `تنفيذ عملية واحدة فقط طوال الوقت`, `حذف العملية بعد وصولها`], ans: 1, exp: `تسمح الجدولة الإجهاضية بسحب المعالج من العملية الحالية عند وصول عملية أهم أو انتهاء الشريحة الزمنية.` },
+      { id: `c5-27`, ch: 5, num: 27, type: `mcq`, q: `ما المقصود بـ Non-Preemptive Scheduling؟`, opts: [`يمكن سحب المعالج من العملية في أي وقت`, `تستمر العملية في استخدام المعالج حتى تنتهي أو تنتقل لحالة الانتظار`, `لا يتم استخدام المعالج`, `يتم تنفيذ العمليات عشوائياً`], ans: 1, exp: `في الجدولة غير الإجهاضية تحتفظ العملية بالمعالج طواعية حتى تكتمل أو تطلب عملية I/O.` },
+      { id: `c5-28`, ch: 5, num: 28, type: `mcq`, q: `ما المقصود بخوارزمية Multilevel Queue Scheduling؟`, opts: [`تقسيم طابور الانتظار إلى عدة طوابير مختلفة`, `دمج جميع العمليات في عملية واحدة`, `إلغاء طوابير الانتظار`, `تخزين العمليات على القرص فقط`], ans: 0, exp: `يُقسّم طابور الاستعداد إلى طوابير مستقلة (مثل تفاعلية ودفعية) ولكل طابور خوارزمية جدولة خاصة به.` },
+      { id: `c5-29`, ch: 5, num: 29, type: `mcq`, q: `على أي أساس يمكن تقسيم العمليات في Multilevel Queue؟`, opts: [`نوع العملية وأولويتها`, `لون الشاشة`, `نوع لوحة المفاتيح`, `حجم الطابعة`], ans: 0, exp: `تُوزّع العمليات بين الطوابير حسب نوعها مثل عمليات النظام أو التفاعلية أو الخلفية وأولوياتها.` },
+      { id: `c5-30`, ch: 5, num: 30, type: `mcq`, q: `ما الفرق الأساسي بين Multilevel Queue و Multilevel Feedback Queue؟`, opts: [`لا يوجد أي اختلاف بينهما`, `تسمح Multilevel Feedback Queue بانتقال العمليات بين الطوابير`, `لا تستخدم الأولى طوابير`, `لا تستخدم الثانية جدولة المعالج`], ans: 1, exp: `تسمح Multilevel Feedback Queue للعمليات بالترقية أو الهبوط بين الطوابير بناءً على سلوك استهلاكها للمعالج.` },
+
+      // Ch 5 True / False (30 questions)
+      { id: `c5-tf1`, ch: 5, num: 1, type: `tf`, q: `وحدة المعالجة المركزية (CPU) مسؤولة عن تنفيذ العمليات داخل الحاسب.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، تتولى وحدة المعالجة المركزية جلب التعليمات وتنفيذ العمليات.` },
+      { id: `c5-tf2`, ch: 5, num: 2, type: `tf`, q: `تقوم جدولة المعالج بتنظيم دخول العمليات إلى وحدة المعالجة المركزية.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، الجدولة تحدد ترتيب دخول العمليات الجاهزة إلى المعالج.` },
+      { id: `c5-tf3`, ch: 5, num: 3, type: `tf`, q: `تستطيع وحدة المعالجة المركزية تنفيذ عدد غير محدود من العمليات في اللحظة نفسها على معالج واحد.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 1, exp: `خطأ؛ ينفذ المعالج أحادي النواة عملية واحدة فقط في اللحظة نفسها، أما التعدد الظاهري فيتم بالتبديل السريع.` },
+      { id: `c5-tf4`, ch: 5, num: 4, type: `tf`, q: `تمر العملية خلال دورة متبادلة بين تنفيذ المعالج وعمليات الإدخال والإخراج.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، يتناوب تنفيذ العملية بين نبضات المعالج (CPU Burst) ونبضات الإدخال والإخراج (I/O Burst).` },
+      { id: `c5-tf5`, ch: 5, num: 5, type: `tf`, q: `CPU Burst هو الوقت الذي تقضيه العملية في تنفيذ عمليات الإدخال والإخراج فقط.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 1, exp: `خطأ؛ CPU Burst هو الوقت الذي تقضيه العملية في التنفيذ الفعلي داخل المعالج وليس الإدخال والإخراج.` },
+      { id: `c5-tf6`, ch: 5, num: 6, type: `tf`, q: `I/O Burst هو الوقت الذي تقضيه العملية في تنفيذ عمليات الإدخال والإخراج.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، I/O Burst يمثل المدة التي تنتظر فيها العملية إتمام عمليات الإدخال والإخراج.` },
+      { id: `c5-tf7`, ch: 5, num: 7, type: `tf`, q: `العمليات المرتبطة بالإدخال والإخراج (I/O Bound) تقضي معظم وقتها في العمليات الحسابية داخل المعالج.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 1, exp: `خطأ؛ العمليات المرتبطة بالإدخال والإخراج تقضي معظم وقتها في انتظار I/O مع نبضات معالج قصيرة.` },
+      { id: `c5-tf8`, ch: 5, num: 8, type: `tf`, q: `العمليات المرتبطة بالمعالج (CPU Bound) تقضي وقتاً أطول في العمليات الحسابية.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، العمليات المرتبطة بالمعالج تستهلك وقتاً طويلاً في المعالجة والحسابات.` },
+      { id: `c5-tf9`, ch: 5, num: 9, type: `tf`, q: `العمليات التفاعلية (Interactive Processes) تتفاعل بصورة مستمرة مع المستخدم.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، تحتاج العمليات التفاعلية لزمن استجابة سريع لأنها تتفاعل مباشرة مع المستخدم.` },
+      { id: `c5-tf10`, ch: 5, num: 10, type: `tf`, q: `العمليات الدفعية (Batch Processes) تحتاج دائماً إلى استجابة فورية من المستخدم.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 1, exp: `خطأ؛ العمليات الدفعية تعمل عادة في الخلفية دون تفاعل مباشر أو حاجة لاستجابة فورية للمستخدم.` },
+      { id: `c5-tf11`, ch: 5, num: 11, type: `tf`, q: `عمليات الوقت الحقيقي (Real-Time Processes) تحتاج إلى متطلبات جدولة قوية واستجابة سريعة.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، أنظمة الوقت الحقيقي تتطلب التزاماً صارماً بالمهل الزمنية واستجابة فورية.` },
+      { id: `c5-tf12`, ch: 5, num: 12, type: `tf`, q: `جدولة وحدة المعالجة المركزية تهدف إلى استغلال معظم وقت المعالج.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، إبقاء المعالج مشغولاً لأقصى نسبة ممكنة من الأهداف الرئيسية للجدولة.` },
+      { id: `c5-tf13`, ch: 5, num: 13, type: `tf`, q: `عندما تدخل العملية إلى النظام فإنها تنتقل أولاً إلى طابور المهام (Job Queue).`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، توضع كل العمليات الجديدة في طابور المهام عند دخولها النظام.` },
+      { id: `c5-tf14`, ch: 5, num: 14, type: `tf`, q: `تنتقل العملية الجاهزة للتنفيذ إلى طابور الأدوات (I/O Queue).`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 1, exp: `خطأ؛ تنتقل العملية الجاهزة للتنفيذ إلى طابور الاستعداد (Ready Queue)، وليس طابور الأدوات.` },
+      { id: `c5-tf15`, ch: 5, num: 15, type: `tf`, q: `تنتقل العملية التي تنتظر عملية إدخال أو إخراج إلى طابور الإدخال والإخراج (I/O Queue).`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، تنتظر العملية إتمام عملية الـ I/O داخل طابور الإدخال والإخراج أو الجهاز.` },
+      { id: `c5-tf16`, ch: 5, num: 16, type: `tf`, q: `عندما يصبح المعالج عاطلاً، يختار نظام التشغيل عملية من العمليات الموجودة في الطابور الجاهز.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، ينتقي المجدول قصير الأجل عملية من Ready Queue عند خلو المعالج.` },
+      { id: `c5-tf17`, ch: 5, num: 17, type: `tf`, q: `يقوم المجدول قصير الأجل باختيار العملية الجاهزة التي ستعمل على المعالج.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، هذه هي الوظيفة الأساسية للمجدول قصير الأجل.` },
+      { id: `c5-tf18`, ch: 5, num: 18, type: `tf`, q: `المجدول طويل الأجل أسرع من المجدول قصير الأجل في اتخاذ القرارات.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 1, exp: `خطأ؛ المجدول قصير الأجل هو الأسرع والأكثر تكراراً في اتخاذ قرارات الجدولة.` },
+      { id: `c5-tf19`, ch: 5, num: 19, type: `tf`, q: `وظيفة المجدول طويل الأجل هي تحديد العمليات التي تدخل إلى الطابور الجاهز.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، يختار المجدول طويل الأجل العمليات من طابور المهام ويدخلها للذاكرة والطابور الجاهز.` },
+      { id: `c5-tf20`, ch: 5, num: 20, type: `tf`, q: `المجدول متوسط الأجل مسؤول عن عملية التبديل بين الذاكرة الرئيسية والذاكرة الثانوية.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، يتولى المجدول متوسط الأجل عملية الـ Swapping بين الذاكرتين الرئيسية والثانوية.` },
+      { id: `c5-tf21`, ch: 5, num: 21, type: `tf`, q: `يوجد المجدول متوسط الأجل في الأنظمة التي تستخدم الذاكرة الافتراضية وفقاً لما يوضحه الفصل.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، يرتبط المجدول متوسط الأجل بأنظمة مشاركة الوقت والذاكرة الافتراضية.` },
+      { id: `c5-tf22`, ch: 5, num: 22, type: `tf`, q: `خوارزمية FCFS تنفذ العمليات حسب ترتيب وصولها.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، تُنفّذ العملية التي تصل أولاً أولاً.` },
+      { id: `c5-tf23`, ch: 5, num: 23, type: `tf`, q: `خوارزمية SJF تختار العملية ذات أطول وقت تنفيذ أولاً.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 1, exp: `خطأ؛ تختار خوارزمية SJF العملية ذات أقصر وقت تنفيذ أولاً.` },
+      { id: `c5-tf24`, ch: 5, num: 24, type: `tf`, q: `تعتمد خوارزمية Priority Scheduling على ترتيب العمليات حسب الأولوية.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، تمنح المعالج للعملية صاحبة الأولوية الأعلى.` },
+      { id: `c5-tf25`, ch: 5, num: 25, type: `tf`, q: `خوارزمية Round Robin تعتمد على إعطاء كل عملية فترة زمنية محددة.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، تحصل كل عملية على شريحة زمنية (Time Quantum) بالتناوب.` },
+      { id: `c5-tf26`, ch: 5, num: 26, type: `tf`, q: `تسمح الجدولة الإجهاضية (Preemptive Scheduling) بمقاطعة العملية أثناء تنفيذها.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، يمكن مقاطعة العملية الجارية وإعادتها لطابور الاستعداد لصالح عملية أخرى.` },
+      { id: `c5-tf27`, ch: 5, num: 27, type: `tf`, q: `في الجدولة غير الإجهاضية (Non-Preemptive Scheduling)، يمكن سحب المعالج من العملية في أي لحظة دون انتظار.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 1, exp: `خطأ؛ في الجدولة غير الإجهاضية لا يُسحب المعالج من العملية حتى تنتهي أو تنتقل لحالة الانتظار.` },
+      { id: `c5-tf28`, ch: 5, num: 28, type: `tf`, q: `خوارزمية Multilevel Queue تقسم طابور الانتظار إلى عدة طوابير مختلفة.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، تصنّف العمليات في عدة طوابير منفصلة لكل منها أولوية وخوارزمية.` },
+      { id: `c5-tf29`, ch: 5, num: 29, type: `tf`, q: `تسمح خوارزمية Multilevel Feedback Queue بانتقال العمليات بين الطوابير المختلفة.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، ميزة التغذية الراجعة تتيح تنقّل العمليات بين الطوابير لتقليل التضوّر.` },
+      { id: `c5-tf30`, ch: 5, num: 30, type: `tf`, q: `اختيار خوارزمية الجدولة المناسبة لا يتأثر بنوع النظام أو طبيعة العمليات.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 1, exp: `خطأ؛ يعتمد اختيار خوارزمية الجدولة بشكل أساسي على طبيعة النظام (دفعي، تفاعلي، وقت حقيقي) ونوع العمليات.` },
+
+      // ---------- CHAPTER 6: 30 MCQs + 20 T/F ----------
+      { id: `c6-1`, ch: 6, num: 1, type: `mcq`, q: `ما المقصود بالجمود (Deadlock) في نظم التشغيل؟`, opts: [`زيادة سرعة تنفيذ العمليات`, `منع العمليات من استخدام موارد النظام بسبب انتظار بعضها لبعض`, `زيادة حجم الذاكرة`, `إيقاف نظام التشغيل نهائياً`], ans: 1, exp: `الجمود حالة تتوقف فيها مجموعة من العمليات نهائياً لأن كل عملية تنتظر مورداً تحتجزه عملية أخرى في المجموعة نفسها.` },
+      { id: `c6-2`, ch: 6, num: 2, type: `mcq`, q: `يحدث الجمود عندما:`, opts: [`تنتهي جميع العمليات`, `تتنافس العمليات على الموارد وتنتظر بعضها بعضاً`, `تكون جميع الموارد متاحة`, `لا توجد عمليات قيد التنفيذ`], ans: 1, exp: `ينشأ الجمود من التنافس على الموارد المحدودة وانتظار كل عملية لتحرير مورد محجوز لدى عملية أخرى منتظرة.` },
+      { id: `c6-3`, ch: 6, num: 3, type: `mcq`, q: `أي مما يلي يُعد مثالاً على موارد النظام؟`, opts: [`الطابعة`, `محرك الأقراص`, `الملفات`, `جميع ما سبق`], ans: 3, exp: `تشمل موارد النظام المكونات المادية كالطابعات ومحركات الأقراص والمكونات البرمجية كالملفات والأقفال.` },
+      { id: `c6-4`, ch: 6, num: 4, type: `mcq`, q: `تنقسم الموارد في الفصل إلى نوعين هما:`, opts: [`داخلية وخارجية`, `مؤقتة ودائمة`, `يمكن احتكارها ولا يمكن احتكارها`, `أساسية وثانوية`], ans: 2, exp: `تُصنّف الموارد في موضوع الجمود إلى موارد قابلة للاحتكار/السحب (Preemptable) وموارد غير قابلة للسحب (Non-Preemptable).` },
+      { id: `c6-5`, ch: 6, num: 5, type: `mcq`, q: `أي مما يلي يُعد مثالاً على مورد يمكن احتكاره (Preemptable)؟`, opts: [`الطابعة`, `الذاكرة`, `محرك الطباعة`, `جهاز لا يمكن إيقاف استخدامه`], ans: 1, exp: `الذاكرة (RAM) من الموارد القابلة للسحب؛ يمكن حفظ محتواها على القرص وإعادتها لاحقاً دون إفساد العمل.` },
+      { id: `c6-6`, ch: 6, num: 6, type: `mcq`, q: `أي مما يلي يُعد مثالاً على مورد لا يمكن احتكاره (Non-Preemptable)؟`, opts: [`الذاكرة`, `الطابعة`, `المعالج`, `الذاكرة الافتراضية`], ans: 1, exp: `الطابعة لا يمكن سحبها من عملية في منتصف الطباعة ومنحها لأخرى دون إفساد المستند المطبوع.` },
+      { id: `c6-7`, ch: 6, num: 7, type: `mcq`, q: `ما أول خطوة في تسلسل استخدام المورد؟`, opts: [`تحرير المورد`, `طلب المورد`, `إيقاف العملية`, `حذف المورد`], ans: 1, exp: `تمر العملية بثلاث خطوات متتالية: طلب المورد (Request)، ثم استخدامه (Use)، ثم تحريره (Release).` },
+      { id: `c6-8`, ch: 6, num: 8, type: `mcq`, q: `بعد الحصول على المورد، تقوم العملية بمرحلة:`, opts: [`استخدام المورد`, `حذف المورد`, `تحرير الذاكرة`, `إنهاء النظام`], ans: 0, exp: `بمجرد استجابة النظام لطلب المورد، تبدأ العملية في مرحلة استخدامه ثم تحريره بعد الانتهاء.` },
+      { id: `c6-9`, ch: 6, num: 9, type: `mcq`, q: `أي مما يلي يمثل أحد شروط حدوث الجمود؟`, opts: [`المشاركة الدائمة للموارد`, `منع التبادل (Mutual Exclusion)`, `زيادة سرعة المعالج`, `تعدد المستخدمين`], ans: 1, exp: `شروط الجمود الأربعة هي: منع التبادل، الاستخدام والانتظار، عدم الإجهاض، والانتظار الدائري.` },
+      { id: `c6-10`, ch: 6, num: 10, type: `mcq`, q: `يشير شرط منع التبادل (Mutual Exclusion) إلى أن:`, opts: [`جميع العمليات تستخدم المورد في الوقت نفسه`, `عملية واحدة فقط يمكنها استخدام المورد في وقت معين`, `المورد لا يحتاج إلى إدارة`, `جميع الموارد متاحة دائماً`], ans: 1, exp: `يعني Mutual Exclusion أن المورد غير قابل للمشاركة، وتستعمله عملية واحدة فقط في اللحظة الواحدة.` },
+      { id: `c6-11`, ch: 6, num: 11, type: `mcq`, q: `ماذا يعني شرط الاستخدام والانتظار (Hold and Wait)؟`, opts: [`العملية تحرر جميع الموارد`, `العملية تحتجز مورداً وتطلب مورداً آخر`, `العملية لا تستخدم أي مورد`, `العملية تنتهي تلقائياً`], ans: 1, exp: `تتمسك العملية بمورد حصلت عليه مسبقاً بينما تقف منتظرة الحصول على مورد إضافي محجوز لغيرها.` },
+      { id: `c6-12`, ch: 6, num: 12, type: `mcq`, q: `يشير شرط عدم الإجهاض (No Preemption) إلى أن:`, opts: [`يمكن سحب المورد في أي وقت`, `لا يمكن إجبار العملية على تحرير المورد الذي تحتفظ به`, `لا تحتاج العملية إلى موارد`, `يمكن مشاركة جميع الموارد`], ans: 1, exp: `يُحرر المورد طوعياً فقط بواسطة العملية المحتجزة له بعد إتمام مهمتها، ولا يُسحب قسراً.` },
+      { id: `c6-13`, ch: 6, num: 13, type: `mcq`, q: `ما المقصود بالانتظار الدائري (Circular Wait)؟`, opts: [`انتظار عملية واحدة فقط`, `وجود سلسلة دائرية من العمليات ينتظر بعضها موارد يحتجزها البعض الآخر`, `انتهاء جميع العمليات`, `توافر جميع الموارد`], ans: 1, exp: `تشكل العمليات حلقة مغلقة بحيث تنتظر العملية الأولى مورداً لدى الثانية، والثانية لدى الثالثة، وهكذا حتى الأولى.` },
+      { id: `c6-14`, ch: 6, num: 14, type: `mcq`, q: `عدد الشروط الأساسية المرتبطة بحدوث الجمود هو:`, opts: [`شرط واحد`, `شرطان`, `ثلاثة شروط`, `أربعة شروط`], ans: 3, exp: `يرتبط حدوث الجمود بأربعة شروط متزامنة: Mutual Exclusion، وHold and Wait، وNo Preemption، وCircular Wait.` },
+      { id: `c6-15`, ch: 6, num: 15, type: `mcq`, q: `توافر شروط الجمود الأربعة يعني أنها:`, opts: [`شروط كافية دائماً لحدوث الجمود`, `شروط ضرورية لكنها ليست كافية وحدها`, `تمنع حدوث الجمود`, `لا علاقة لها بالجمود`], ans: 1, exp: `الشروط الأربعة ضرورية لحدوث الجمود، لكن وجودها لا يحتم وقوعه دائماً في كل السيناريوهات (خاصة مع تعدد النسخ من الموارد).` },
+      { id: `c6-16`, ch: 6, num: 16, type: `mcq`, q: `ما اسم الرسم المستخدم لتمثيل العمليات والموارد؟`, opts: [`Flowchart`, `Resource Allocation Graph`, `Bar Chart`, `Network Diagram`], ans: 1, exp: `مخطط تخصيص الموارد (RAG) يمثل العمليات والموارد كعقد موجهة توضح الطلبات والتخصيصات.` },
+      { id: `c6-17`, ch: 6, num: 17, type: `mcq`, q: `في رسم تخصيص الموارد، تمثل الدوائر:`, opts: [`الموارد`, `العمليات`, `الملفات`, `وحدات التخزين`], ans: 1, exp: `تُرسَم العمليات في مخطط تخصيص الموارد على هيئة دوائر.` },
+      { id: `c6-18`, ch: 6, num: 18, type: `mcq`, q: `في رسم تخصيص الموارد، تمثل المستطيلات:`, opts: [`العمليات`, `المستخدمين`, `الموارد`, `البرامج`], ans: 2, exp: `تُرسَم أنواع الموارد في المخطط على هيئة مستطيلات (وتمثل النقاط داخلها نسخ المورد).` },
+      { id: `c6-19`, ch: 6, num: 19, type: `mcq`, q: `الخط من العملية إلى المورد يمثل:`, opts: [`خط التعيين`, `خط الطلب`, `خط التنفيذ`, `خط التحرير`], ans: 1, exp: `السهم المتجه من العملية (الدائرة) نحو المورد (المستطيل) يدل على أن العملية تطلب هذا المورد.` },
+      { id: `c6-20`, ch: 6, num: 20, type: `mcq`, q: `الخط من المورد إلى العملية يمثل:`, opts: [`خط الطلب`, `خط الانتظار`, `خط التعيين`, `خط الإنهاء`], ans: 2, exp: `السهم المتجه من المورد نحو العملية يدل على أن المورد مخصص حالياً لهذه العملية.` },
+      { id: `c6-21`, ch: 6, num: 21, type: `mcq`, q: `أي مما يلي يُعد إحدى طرق التعامل مع الجمود؟`, opts: [`تجاهل المشكلة`, `كشف الجمود`, `منع الجمود`, `جميع ما سبق`], ans: 3, exp: `تتعامل نظم التشغيل مع الجمود عبر: الوقاية (Prevention)، التجنب (Avoidance)، الكشف والتعافي، أو تجاهل المشكلة.` },
+      { id: `c6-22`, ch: 6, num: 22, type: `mcq`, q: `تعتمد استراتيجية تجاهل المشكلة (Ignore the Problem) على:`, opts: [`منع جميع العمليات`, `افتراض أن حدوث الجمود غير محتمل في أغلب الأحيان`, `زيادة عدد الموارد دائماً`, `إيقاف النظام بعد كل عملية`], ans: 1, exp: `تُعرف بخوارزمية النعامة، وتتبناها أنظمة عامة مثل Unix و Windows لندرة حدوث الجمود مقارنة بتكلفة منعه المستمرة.` },
+      { id: `c6-23`, ch: 6, num: 23, type: `mcq`, q: `في استراتيجية كشف الجمود (Deadlock Detection)، يقوم النظام بـ:`, opts: [`مراقبة حدوث الجمود بصورة دورية`, `منع جميع طلبات الموارد`, `حذف جميع العمليات`, `إيقاف المعالج`], ans: 0, exp: `يسمح النظام للجمود بالحدوث ثم يفحص دورياً حالة التخصيص لاكتشاف وجود دورة جمود ومعالجتها.` },
+      { id: `c6-24`, ch: 6, num: 24, type: `mcq`, q: `تعتمد استراتيجية منع الجمود (Deadlock Prevention) على:`, opts: [`زيادة عدد العمليات`, `رفض أحد الشروط الأربعة اللازمة للجمود`, `تجاهل طلبات المستخدم`, `إلغاء نظام التشغيل`], ans: 1, exp: `بضمان عدم تحقق واحد على الأقل من الشروط الأربعة، يستحيل حدوث الجمود أصلاً.` },
+      { id: `c6-25`, ch: 6, num: 25, type: `mcq`, q: `في استراتيجية تجنب الجمود (Deadlock Avoidance)، يتم منح المورد:`, opts: [`في جميع الحالات`, `إذا كان من الممكن أن يؤدي الطلب إلى الجمود`, `إذا كان منحه لا يؤدي إلى حالة جمود`, `دون فحص حالة النظام`], ans: 2, exp: `يفحص النظام مسبقاً هل سيبقى النظام في حالة آمنة (Safe State) بعد منح المورد أم لا.` },
+      { id: `c6-26`, ch: 6, num: 26, type: `mcq`, q: `ما المقصود بالحالة الآمنة (Safe State)؟`, opts: [`الحالة التي تضمن إمكانية إكمال جميع العمليات`, `الحالة التي تتوقف فيها جميع العمليات`, `الحالة التي لا تحتوي على موارد`, `الحالة التي لا تستخدم الذاكرة`], ans: 0, exp: `في الحالة الآمنة يوجد تسلسل آمن يضمن حصول كل عملية على مواردها القصوى وإنهاء عملها دون جمود.` },
+      { id: `c6-27`, ch: 6, num: 27, type: `mcq`, q: `أي خوارزمية تُستخدم لتجنب الجمود وفقاً للفصل؟`, opts: [`FCFS`, `Banker’s Algorithm`, `Round Robin`, `SJF`], ans: 1, exp: `تحاكي خوارزمية المصرفي (Banker's Algorithm) تخصيص الموارد وتتحقق من بقاء النظام في حالة آمنة.` },
+      { id: `c6-28`, ch: 6, num: 28, type: `mcq`, q: `من طرق معالجة الجمود بعد اكتشافه:`, opts: [`إجهاض إحدى العمليات العالقة`, `زيادة حجم الشاشة`, `حذف نظام التشغيل`, `إيقاف جميع موارد الحاسب نهائياً`], ans: 0, exp: `يُعالج الجمود بعد كشفه إما بإنهاء العمليات العالقة (أو إحداها تدريجياً) أو استرجاع الموارد (Resource Preemption).` },
+      { id: `c6-29`, ch: 6, num: 29, type: `mcq`, q: `في مشكلة طعام الفلاسفة (Dining Philosophers)، يحتاج كل فيلسوف إلى:`, opts: [`شوكة واحدة`, `شوكتين لتناول الطعام`, `ثلاث شوكات`, `أربع شوكات`], ans: 1, exp: `تقع شوكة بين كل فيلسوفين، ويحتاج الفيلسوف إلى كلتا الشوكتين (اليمنى واليسرى) ليتمكن من الأكل.` },
+      { id: `c6-30`, ch: 6, num: 30, type: `mcq`, q: `في مشكلة طعام الفلاسفة، يحدث الجمود عندما:`, opts: [`يحصل كل فيلسوف على شوكتين`, `يمسك كل فيلسوف شوكة واحدة وينتظر شوكة أخرى`, `يترك جميع الفلاسفة الشوك`, `يأكل فيلسوف واحد فقط`], ans: 1, exp: `إذا أمسك كل فيلسوف الشوكة التي على يساره في وقت واحد وانتظر الشوكة اليمنى، ينشأ انتظار دائري وجمود تام.` },
+
+      // Ch 6 True / False (20 questions)
+      { id: `c6-tf1`, ch: 6, num: 1, type: `tf`, q: `الجمود هو منع العمليات من استخدام موارد النظام بسبب التنافس على هذه الموارد.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، التنافس مع الاحتجاز والانتظار المتبادل يؤدي إلى توقف العمليات في حالة جمود.` },
+      { id: `c6-tf2`, ch: 6, num: 2, type: `tf`, q: `يحدث الجمود عندما تنتظر كل عملية انتهاء عملية أخرى للحصول على المورد الذي تحتاجه.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، هذا التوقف المتبادل يصف جوهر حالة الجمود.` },
+      { id: `c6-tf3`, ch: 6, num: 3, type: `tf`, q: `الطابعة من الموارد التي يمكن احتكارها (Preemptable).`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 1, exp: `خطأ؛ الطابعة مورد غير قابل للسحب/الاحتكار (Non-Preemptable) لأن مقاطعتها تُفسد المطبوعات.` },
+      { id: `c6-tf4`, ch: 6, num: 4, type: `tf`, q: `الذاكرة من أمثلة الموارد التي يمكن احتكارها.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، يمكن سحب الذاكرة مؤقتاً من عملية ومنحها لأخرى عبر الـ Swapping دون ضرر.` },
+      { id: `c6-tf5`, ch: 6, num: 5, type: `tf`, q: `تتكون عملية استخدام المورد من ثلاث مراحل: طلب المورد، واستخدامه، ثم تحريره.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، هذا هو التسلسل القياسي لاستخدام أي مورد في النظام.` },
+      { id: `c6-tf6`, ch: 6, num: 6, type: `tf`, q: `شرط منع التبادل (Mutual Exclusion) يعني إمكانية استخدام أكثر من عملية للمورد نفسه في الوقت نفسه.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 1, exp: `خطأ؛ منع التبادل يعني أن عملية واحدة فقط تستطيع استخدام المورد في وقت واحد.` },
+      { id: `c6-tf7`, ch: 6, num: 7, type: `tf`, q: `شرط الاستخدام والانتظار (Hold and Wait) يعني أن العملية تحتفظ بمورد وتطلب مورداً آخر.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، تحتجز العملية مورداً وتنتظر مورداً آخر مملوكاً لعملية ثانية.` },
+      { id: `c6-tf8`, ch: 6, num: 8, type: `tf`, q: `شرط عدم الإجهاض (No Preemption) يعني إمكانية سحب المورد من العملية في أي وقت دون موافقتها.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 1, exp: `خطأ؛ يعني عدم الإجهاض أنه لا يمكن انتزاع المورد قسراً، بل تحرره العملية طوعاً بعد الانتهاء.` },
+      { id: `c6-tf9`, ch: 6, num: 9, type: `tf`, q: `الانتظار الدائري (Circular Wait) يعني وجود سلسلة مغلقة من العمليات التي تنتظر بعضها بعضاً.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، تشكل العمليات حلقة انتظار مغلقة على الموارد.` },
+      { id: `c6-tf10`, ch: 6, num: 10, type: `tf`, q: `توافر شروط الجمود الأربعة يضمن حدوث الجمود في جميع الحالات.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 1, exp: `خطأ؛ الشروط الأربعة ضرورية لحدوث الجمود لكنها ليست كافية وحدها لضمان حدوثه في كل الحالات.` },
+      { id: `c6-tf11`, ch: 6, num: 11, type: `tf`, q: `يستخدم رسم تخصيص الموارد (Resource Allocation Graph) لتمثيل العمليات والموارد وطلبات الحصول عليها.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، يوضح الرسم العلاقة بين العمليات والموارد لتحليل إمكانية الجمود.` },
+      { id: `c6-tf12`, ch: 6, num: 12, type: `tf`, q: `تمثل الدوائر في رسم تخصيص الموارد العمليات.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، الدوائر تمثل العمليات والمستطيلات تمثل الموارد.` },
+      { id: `c6-tf13`, ch: 6, num: 13, type: `tf`, q: `تمثل المستطيلات في رسم تخصيص الموارد الموارد.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، تمثل المستطيلات أنواع الموارد المتاحة في النظام.` },
+      { id: `c6-tf14`, ch: 6, num: 14, type: `tf`, q: `الخط الممتد من العملية إلى المورد يمثل تخصيص المورد للعملية.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 1, exp: `خطأ؛ الخط من العملية إلى المورد يمثل خط الطلب، أما خط التخصيص (التعيين) فيمتد من المورد إلى العملية.` },
+      { id: `c6-tf15`, ch: 6, num: 15, type: `tf`, q: `تجاهل مشكلة الجمود هو إحدى طرق التعامل مع الجمود في نظام التشغيل.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، تفترض بعض الأنظمة أن الجمود نادر الحدوث فتتجاهله توفيراً للأداء.` },
+      { id: `c6-tf16`, ch: 6, num: 16, type: `tf`, q: `منع الجمود (Deadlock Prevention) يعتمد على رفض أحد الشروط الأربعة اللازمة لحدوث الجمود.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، كسر أي شرط من الشروط الأربعة يمنع وقوع الجمود.` },
+      { id: `c6-tf17`, ch: 6, num: 17, type: `tf`, q: `تجنب الجمود (Deadlock Avoidance) يسمح بمنح المورد حتى لو كان ذلك قد يؤدي إلى حالة غير آمنة.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 1, exp: `خطأ؛ يرفض تجنب الجمود منح الطلب إذا كان سينقل النظام إلى حالة غير آمنة.` },
+      { id: `c6-tf18`, ch: 6, num: 18, type: `tf`, q: `الحالة الآمنة (Safe State) تضمن إمكانية إكمال جميع العمليات لمهامها.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، تضمن الحالة الآمنة وجود تسلسل تنفيذ يُنهي جميع العمليات دون جمود.` },
+      { id: `c6-tf19`, ch: 6, num: 19, type: `tf`, q: `تستخدم خوارزمية Banker لتجنب الجمود من خلال عدم السماح بالانتقال إلى حالة غير آمنة.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، تختبر خوارزمية المصرفي أمان الحالة قبل كل عملية تخصيص مورد.` },
+      { id: `c6-tf20`, ch: 6, num: 20, type: `tf`, q: `من طرق معالجة الجمود بعد اكتشافه إجهاض جميع العمليات العالقة أو إجهاض إحدى هذه العمليات.`, opts: [`صح (✓)`, `خطأ (✗)`], ans: 0, exp: `صحيح، إجهاض العمليات العالقة تدريجياً أو كلياً يحرر الموارد ويفك الجمود.` }
+    ];
+
+    const QUESTION_BY_ID = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+    const ARABIC_LETTERS = [`أ`, `ب`, `ج`, `د`];
+
+    // ==================== PERSISTENT & SESSION STATE ====================
+    let appState = {
+      answers: {},       // { [qid]: { selectedOriginalIdx: number, correct: boolean } }
+      bookmarks: [],     // string[] of qids
+      shuffleOpts: false,
+      mode: `practice`,
+      pFilterCh: `all`,
+      pFilterType: `all`,
+      pFilterStatus: `all`,
+      pCurrentId: `c3-1`
+    };
+
+    // Runtime state (not persisted mid-exam unless needed)
+    let practiceFiltered = [];
+    let practiceIndex = 0;
+    let optionOrderCache = {}; // { [qid]: number[] }
+
+    let examSession = null; // { questions: [], index: 0, answers: {}, flags: {}, optOrders: {}, secondsLeft: 1200, timerId: null, submitted: false, mistakesOnly: false }
+
+    // ==================== INITIALIZATION & PERSISTENCE ====================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.answers && typeof saved.answers === `object`) appState.answers = saved.answers;
+            if (Array.isArray(saved.bookmarks)) appState.bookmarks = saved.bookmarks;
+            if (typeof saved.shuffleOpts === `boolean`) appState.shuffleOpts = saved.shuffleOpts;
+            if (typeof saved.mode === `string`) appState.mode = saved.mode;
+            if (typeof saved.pFilterCh === `string`) appState.pFilterCh = saved.pFilterCh;
+            if (typeof saved.pFilterType === `string`) appState.pFilterType = saved.pFilterType;
+            if (typeof saved.pFilterStatus === `string`) appState.pFilterStatus = saved.pFilterStatus;
+            if (typeof saved.pCurrentId === `string`) appState.pCurrentId = saved.pCurrentId;
+          }
+        }
+      } catch (err) {
+        // Fallback smoothly to clean default state
+      }
+
+      const chSel = document.getElementById(`p-filter-chapter`);
+      const tySel = document.getElementById(`p-filter-type`);
+      const stSel = document.getElementById(`p-filter-status`);
+      const shChk = document.getElementById(`p-shuffle-opts`);
+      if (chSel) chSel.value = appState.pFilterCh;
+      if (tySel) tySel.value = appState.pFilterType;
+      if (stSel) stSel.value = appState.pFilterStatus;
+      if (shChk) shChk.checked = appState.shuffleOpts;
+
+      updateStatsAndChapters();
+      applyPracticeFilters(true);
+      switchMode(appState.mode || `practice`, true);
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore transient write errors
+      }
+    }
+
+    // ==================== HELPER UTILITIES ====================
+    function toArabicDigits(val) {
+      return String(val);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function formatBidiText(str) {
+      // Tokenize raw Latin technical terms first so HTML entities from escapeHtml are never split
+      const raw = String(str);
+      const re = /([A-Za-z][A-Za-z0-9\s\-\/\+\.'’]{1,}[A-Za-z0-9\+])/g;
+      let out = ``;
+      let lastIndex = 0;
+      let match;
+      while ((match = re.exec(raw)) !== null) {
+        if (match.index > lastIndex) {
+          out += escapeHtml(raw.slice(lastIndex, match.index));
+        }
+        out += `<bdi dir="ltr">` + escapeHtml(match[0]) + `</bdi>`;
+        lastIndex = re.lastIndex;
+      }
+      if (lastIndex < raw.length) {
+        out += escapeHtml(raw.slice(lastIndex));
+      }
+      return out;
+    }
+
+    function getShuffledOrder(len, seedKey) {
+      if (optionOrderCache[seedKey]) return optionOrderCache[seedKey];
+      const arr = Array.from({ length: len }, function(_, i) { return i; });
+      if (len > 2) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+      }
+      optionOrderCache[seedKey] = arr;
+      return arr;
+    }
+
+    function getOptionOrder(q) {
+      if (!appState.shuffleOpts || q.type === `tf`) {
+        return q.opts.map(function(_, i) { return i; });
+      }
+      return getShuffledOrder(q.opts.length, q.id);
+    }
+
+    function showBanner(text) {
+      const b = document.getElementById(`status-banner`);
+      const t = document.getElementById(`status-banner-text`);
+      if (!b || !t) return;
+      t.textContent = text;
+      b.classList.remove(`hidden`);
+    }
+
+    function dismissBanner() {
+      const b = document.getElementById(`status-banner`);
+      if (b) b.classList.add(`hidden`);
+    }
+
+    // ==================== STATS & CHAPTER CARDS ====================
+    function updateStatsAndChapters() {
+      const total = QUESTIONS.length;
+      const answeredIds = Object.keys(appState.answers).filter(function(id) { return !!QUESTION_BY_ID[id]; });
+      const answeredCount = answeredIds.length;
+      let correctCount = 0;
+      let wrongCount = 0;
+
+      answeredIds.forEach(function(id) {
+        if (appState.answers[id].correct) correctCount++;
+        else wrongCount++;
+      });
+
+      const pctDone = Math.round((answeredCount / total) * 100);
+      const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : null;
+
+      const elComp = document.getElementById(`kpi-completed`);
+      const elCompPct = document.getElementById(`kpi-completed-pct`);
+      const elAcc = document.getElementById(`kpi-accuracy`);
+      const elAccSub = document.getElementById(`kpi-accuracy-sub`);
+      const elWrong = document.getElementById(`kpi-wrong-count`);
+      const elBm = document.getElementById(`kpi-bookmark-count`);
+
+      if (elComp) elComp.textContent = `${answeredCount} / ${total}`;
+      if (elCompPct) elCompPct.textContent = `${pctDone}% من إجمالي الأسئلة`;
+      if (elAcc) elAcc.textContent = accuracy === null ? `—%` : `${accuracy}%`;
+      if (elAccSub) elAccSub.textContent = answeredCount > 0 ? `${correctCount} صحيحة من أصل ${answeredCount}` : `أجب عن سؤال واحد على الأقل`;
+      if (elWrong) elWrong.textContent = `${wrongCount}`;
+      if (elBm) elBm.textContent = `${appState.bookmarks.length}`;
+
+      // Render 4 chapter mastery cards
+      const strip = document.getElementById(`chapter-strip`);
+      if (!strip) return;
+      strip.innerHTML = [3, 4, 5, 6].map(function(chNum) {
+        const chQs = QUESTIONS.filter(function(q) { return q.ch === chNum; });
+        const chAns = chQs.filter(function(q) { return !!appState.answers[q.id]; });
+        const chCorrect = chAns.filter(function(q) { return appState.answers[q.id].correct; }).length;
+        const chPct = Math.round((chAns.length / chQs.length) * 100);
+        const isSelected = appState.pFilterCh === String(chNum) && appState.mode === `practice`;
+        return `
+          <button type="button" class="chapter-card ${isSelected ? `is-selected` : ``}" onclick="quickSelectChapter(${chNum})">
+            <div class="chapter-card-top">
+              <span class="chapter-code">${CHAPTERS[chNum].code}</span>
+            </div>
+            <div class="chapter-name">${CHAPTERS[chNum].short}</div>
+            <div class="chapter-progress-track">
+              <div class="chapter-progress-fill" style="width:${chPct}%"></div>
+            </div>
+            <div class="chapter-stat">${chAns.length > 0 ? `إتقان: ${Math.round((chCorrect / chAns.length) * 100)}%` : `انقر للتدريب على هذا الفصل`}</div>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function quickSelectChapter(chNum) {
+      const chSel = document.getElementById(`p-filter-chapter`);
+      const nextVal = appState.pFilterCh === String(chNum) ? `all` : String(chNum);
+      if (chSel) chSel.value = nextVal;
+      appState.pFilterCh = nextVal;
+      switchMode(`practice`);
+      applyPracticeFilters();
+    }
+
+    // ==================== MODE SWITCHING ====================
+    function switchMode(mode, skipSave) {
+      if (examSession && !examSession.submitted && mode !== `exam`) {
+        showBanner(`أنت داخل امتحان تجريبي الآن. سلّم الاختبار أو ألغِه أولاً للانتقال إلى قسم آخر.`);
+        return;
+      }
+      appState.mode = mode;
+      const views = [`practice`, `exam`, `explorer`];
+      views.forEach(function(v) {
+        const sec = document.getElementById(`view-${v}`);
+        const tab = document.getElementById(`tab-${v}`);
+        if (sec) sec.classList.toggle(`hidden`, v !== mode);
+        if (tab) tab.classList.toggle(`is-active`, v === mode);
+      });
+
+      if (mode === `explorer`) renderExplorer();
+      updateStatsAndChapters();
+      if (!skipSave) persistState();
+    }
+
+    function updateModeTabsLock() {
+      const locked = !!(examSession && !examSession.submitted);
+      [`practice`, `explorer`].forEach(function(name) {
+        const tab = document.getElementById(`tab-${name}`);
+        if (tab) {
+          tab.disabled = locked;
+          tab.setAttribute(`aria-disabled`, locked ? `true` : `false`);
+          tab.title = locked ? `متاح بعد تسليم الاختبار أو إلغائه` : ``;
+        }
+      });
+    }
+
+    // ==================== MODE 1: PRACTICE ====================
+    function applyPracticeFilters(preserveId) {
+      const chSel = document.getElementById(`p-filter-chapter`);
+      const tySel = document.getElementById(`p-filter-type`);
+      const stSel = document.getElementById(`p-filter-status`);
+
+      appState.pFilterCh = chSel ? chSel.value : `all`;
+      appState.pFilterType = tySel ? tySel.value : `all`;
+      appState.pFilterStatus = stSel ? stSel.value : `all`;
+
+      practiceFiltered = QUESTIONS.filter(function(q) {
+        if (appState.pFilterCh !== `all` && String(q.ch) !== appState.pFilterCh) return false;
+        if (appState.pFilterType !== `all` && q.type !== appState.pFilterType) return false;
+        if (appState.pFilterStatus === `unanswered` && appState.answers[q.id]) return false;
+        if (appState.pFilterStatus === `wrong`) {
+          const ans = appState.answers[q.id];
+          if (!ans || ans.correct) return false;
+        }
+        if (appState.pFilterStatus === `bookmarked` && appState.bookmarks.indexOf(q.id) === -1) return false;
+        return true;
+      });
+
+      if (preserveId && appState.pCurrentId) {
+        const idx = practiceFiltered.findIndex(function(q) { return q.id === appState.pCurrentId; });
+        practiceIndex = idx >= 0 ? idx : 0;
+      } else {
+        practiceIndex = 0;
+      }
+
+      updateStatsAndChapters();
+      renderPractice();
+      persistState();
+    }
+
+    function resetPracticeFilters() {
+      const chSel = document.getElementById(`p-filter-chapter`);
+      const tySel = document.getElementById(`p-filter-type`);
+      const stSel = document.getElementById(`p-filter-status`);
+      if (chSel) chSel.value = `all`;
+      if (tySel) tySel.value = `all`;
+      if (stSel) stSel.value = `all`;
+      applyPracticeFilters();
+    }
+
+    function toggleShuffleOptions(checked) {
+      appState.shuffleOpts = !!checked;
+      optionOrderCache = {};
+      renderPractice();
+      persistState();
+    }
+
+    function renderPractice() {
+      const emptyBox = document.getElementById(`practice-empty`);
+      const ws = document.getElementById(`practice-workspace`);
+      if (!emptyBox || !ws) return;
+
+      if (practiceFiltered.length === 0) {
+        emptyBox.classList.remove(`hidden`);
+        ws.classList.add(`hidden`);
+        return;
+      }
+      emptyBox.classList.add(`hidden`);
+      ws.classList.remove(`hidden`);
+
+      if (practiceIndex < 0) practiceIndex = 0;
+      if (practiceIndex >= practiceFiltered.length) practiceIndex = practiceFiltered.length - 1;
+
+      const q = practiceFiltered[practiceIndex];
+      appState.pCurrentId = q.id;
+
+      const elCh = document.getElementById(`p-q-chapter`);
+      const elTy = document.getElementById(`p-q-type`);
+      const elPos = document.getElementById(`p-q-position`);
+      const elTxt = document.getElementById(`p-q-text`);
+      const elOpts = document.getElementById(`p-options-list`);
+      const elFb = document.getElementById(`p-feedback`);
+      const elFbTitle = document.getElementById(`p-feedback-title`);
+      const elFbBody = document.getElementById(`p-feedback-body`);
+      const elPrev = document.getElementById(`p-prev-btn`);
+      const elNext = document.getElementById(`p-next-btn`);
+      const elRetry = document.getElementById(`p-retry-btn`);
+
+      if (elCh) elCh.textContent = CHAPTERS[q.ch].title;
+      if (elTy) elTy.textContent = q.type === `mcq` ? `اختيار من متعدد` : `صح وخطأ`;
+      if (elPos) elPos.textContent = `السؤال ${practiceIndex + 1} من ${practiceFiltered.length} (رقم ${q.num})`;
+      if (elTxt) elTxt.innerHTML = formatBidiText(q.q);
+
+      // Bookmark state
+      const isBm = appState.bookmarks.indexOf(q.id) !== -1;
+      const bmBtn = document.getElementById(`p-bookmark-btn`);
+      const bmLbl = document.getElementById(`p-bookmark-label`);
+      if (bmBtn) bmBtn.classList.toggle(`is-saved`, isBm);
+      if (bmLbl) bmLbl.textContent = isBm ? `محفوظ للمراجعة` : `حفظ للمراجعة`;
+
+      // Options rendering
+      const savedAns = appState.answers[q.id];
+      const order = getOptionOrder(q);
+
+      if (elOpts) {
+        elOpts.innerHTML = order.map(function(origIdx, dispIdx) {
+          const letter = q.type === `tf` ? (origIdx === 0 ? `✓` : `✗`) : ARABIC_LETTERS[dispIdx];
+          let cls = `option-btn`;
+          let statusIcon = ``;
+
+          if (savedAns) {
+            if (origIdx === q.ans) {
+              cls += ` is-correct`;
+              statusIcon = `<i data-lucide="check-circle-2" width="18" height="18" style="color:var(--positive);" aria-hidden="true"></i>`;
+            } else if (origIdx === savedAns.selectedOriginalIdx && !savedAns.correct) {
+              cls += ` is-wrong`;
+              statusIcon = `<i data-lucide="x-circle" width="18" height="18" style="color:var(--error);" aria-hidden="true"></i>`;
+            }
+          }
+
+          return `
+            <button type="button" class="${cls}" ${savedAns ? `disabled` : ``} onclick="selectPracticeOption(${origIdx})">
+              <span class="option-key">${letter}</span>
+              <span class="option-text">${formatBidiText(q.opts[origIdx])}</span>
+              <span>${statusIcon}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      // Feedback strip
+      if (elFb && elFbTitle && elFbBody) {
+        if (savedAns) {
+          elFb.classList.remove(`hidden`, `is-correct`, `is-wrong`);
+          elFb.classList.add(savedAns.correct ? `is-correct` : `is-wrong`);
+          elFbTitle.textContent = savedAns.correct ? `إجابة صحيحة!` : `إجابة غير صحيحة — الإجابة النموذجية: ${q.opts[q.ans]}`;
+          elFbBody.innerHTML = formatBidiText(q.exp);
+          if (elRetry) elRetry.style.display = `inline-flex`;
+        } else {
+          elFb.classList.add(`hidden`);
+          if (elRetry) elRetry.style.display = `none`;
+        }
+      }
+
+      if (elPrev) elPrev.disabled = practiceIndex <= 0;
+      if (elNext) elNext.disabled = practiceIndex >= practiceFiltered.length - 1;
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+
+    function selectPracticeOption(origIdx) {
+      const q = practiceFiltered[practiceIndex];
+      if (!q || appState.answers[q.id]) return;
+
+      const isCorrect = origIdx === q.ans;
+      appState.answers[q.id] = {
+        selectedOriginalIdx: origIdx,
+        correct: isCorrect
+      };
+
+      updateStatsAndChapters();
+      renderPractice();
+      persistState();
+    }
+
+    function retryCurrentQuestion() {
+      const q = practiceFiltered[practiceIndex];
+      if (!q) return;
+      delete appState.answers[q.id];
+      updateStatsAndChapters();
+      renderPractice();
+      persistState();
+    }
+
+    function stepPractice(delta) {
+      const next = practiceIndex + delta;
+      if (next >= 0 && next < practiceFiltered.length) {
+        practiceIndex = next;
+        renderPractice();
+        persistState();
+      }
+    }
+
+    function jumpToPractice(idx) {
+      if (idx >= 0 && idx < practiceFiltered.length) {
+        practiceIndex = idx;
+        renderPractice();
+        persistState();
+      }
+    }
+
+    function toggleCurrentBookmark() {
+      const q = practiceFiltered[practiceIndex];
+      if (!q) return;
+      toggleBookmarkById(q.id);
+      renderPractice();
+    }
+
+    function toggleBookmarkById(qid) {
+      const i = appState.bookmarks.indexOf(qid);
+      if (i === -1) appState.bookmarks.push(qid);
+      else appState.bookmarks.splice(i, 1);
+      updateStatsAndChapters();
+      persistState();
+    }
+
+    // ==================== MODE 2: MOCK EXAM ====================
+    function startMockExam() {
+      const checkedChs = Array.from(document.querySelectorAll(`.exam-ch-cb:checked`)).map(function(el) { return Number(el.value); });
+      const errBox = document.getElementById(`exam-setup-error`);
+      if (checkedChs.length === 0) {
+        if (errBox) errBox.classList.remove(`hidden`);
+        return;
+      }
+      if (errBox) errBox.classList.add(`hidden`);
+
+      const countEl = document.getElementById(`e-count`);
+      const typeEl = document.getElementById(`e-type`);
+      const shufEl = document.getElementById(`e-shuffle-opts`);
+
+      const reqCount = countEl ? Number(countEl.value) : 30;
+      const reqType = typeEl ? typeEl.value : `all`;
+      const doShuffleOpts = shufEl ? shufEl.checked : true;
+
+      let pool = QUESTIONS.filter(function(q) {
+        if (checkedChs.indexOf(q.ch) === -1) return false;
+        if (reqType !== `all` && q.type !== reqType) return false;
+        return true;
+      });
+
+      // Fisher-Yates shuffle pool
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = pool[i];
+        pool[i] = pool[j];
+        pool[j] = t;
+      }
+
+      const selectedQs = pool.slice(0, Math.min(reqCount, pool.length));
+      const optOrders = {};
+      selectedQs.forEach(function(q) {
+        const arr = q.opts.map(function(_, i) { return i; });
+        if (doShuffleOpts && q.type !== `tf`) {
+          for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const t = arr[i];
+            arr[i] = arr[j];
+            arr[j] = t;
+          }
+        }
+        optOrders[q.id] = arr;
+      });
+
+      const minutes = reqCount <= 15 ? 10 : reqCount <= 30 ? 20 : reqCount <= 60 ? 40 : 60;
+
+      if (examSession && examSession.timerId) clearInterval(examSession.timerId);
+
+      examSession = {
+        questions: selectedQs,
+        index: 0,
+        answers: {},
+        flags: {},
+        optOrders: optOrders,
+        secondsLeft: minutes * 60,
+        timerId: null,
+        submitted: false,
+        mistakesOnly: false
+      };
+
+      const setupEl = document.getElementById(`exam-setup`);
+      const activeEl = document.getElementById(`exam-active`);
+      const resEl = document.getElementById(`exam-results`);
+      if (setupEl) setupEl.classList.add(`hidden`);
+      if (resEl) resEl.classList.add(`hidden`);
+      if (activeEl) activeEl.classList.remove(`hidden`);
+
+      updateModeTabsLock();
+      examSession.timerId = setInterval(tickExamTimer, 1000);
+      renderExamTimer();
+      renderExamQuestion();
+    }
+
+    function tickExamTimer() {
+      if (!examSession || examSession.submitted) return;
+      examSession.secondsLeft--;
+      if (examSession.secondsLeft <= 0) {
+        examSession.secondsLeft = 0;
+        renderExamTimer();
+        submitMockExam();
+        return;
+      }
+      renderExamTimer();
+    }
+
+    function renderExamTimer() {
+      if (!examSession) return;
+      const tEl = document.getElementById(`e-timer-text`);
+      if (!tEl) return;
+      const m = Math.floor(examSession.secondsLeft / 60);
+      const s = examSession.secondsLeft % 60;
+      tEl.textContent = `${String(m).padStart(2, `0`)}:${String(s).padStart(2, `0`)}`;
+    }
+
+    function renderExamQuestion() {
+      if (!examSession) return;
+      const qs = examSession.questions;
+      const q = qs[examSession.index];
+
+      const elCh = document.getElementById(`e-q-chapter`);
+      const elTy = document.getElementById(`e-q-type`);
+      const elPos = document.getElementById(`e-q-position`);
+      const elTxt = document.getElementById(`e-q-text`);
+      const elOpts = document.getElementById(`e-options-list`);
+      const elProg = document.getElementById(`e-progress-text`);
+      const elPrev = document.getElementById(`e-prev-btn`);
+      const elNext = document.getElementById(`e-next-btn`);
+
+      if (elCh) elCh.textContent = CHAPTERS[q.ch].title;
+      if (elTy) elTy.textContent = q.type === `mcq` ? `اختيار من متعدد` : `صح وخطأ`;
+      if (elPos) elPos.textContent = `السؤال ${examSession.index + 1} من ${qs.length}`;
+      if (elTxt) elTxt.innerHTML = formatBidiText(q.q);
+
+      const answeredCnt = Object.keys(examSession.answers).length;
+      if (elProg) elProg.textContent = `تمت الإجابة: ${answeredCnt} / ${qs.length}`;
+
+      const isFlagged = !!examSession.flags[q.id];
+      const fBtn = document.getElementById(`e-flag-btn`);
+      const fLbl = document.getElementById(`e-flag-label`);
+      if (fBtn) fBtn.classList.toggle(`is-saved`, isFlagged);
+      if (fLbl) fLbl.textContent = isFlagged ? `معلّم للمراجعة` : `تعليم للمراجعة`;
+
+      const selOrig = examSession.answers[q.id];
+      const order = examSession.optOrders[q.id];
+      if (elOpts) {
+        elOpts.innerHTML = order.map(function(origIdx, dispIdx) {
+          const letter = q.type === `tf` ? (origIdx === 0 ? `✓` : `✗`) : ARABIC_LETTERS[dispIdx];
+          const isSel = selOrig === origIdx;
+          return `
+            <button type="button" class="option-btn ${isSel ? `is-selected` : ``}" onclick="selectExamOption(${origIdx})">
+              <span class="option-key">${letter}</span>
+              <span class="option-text">${formatBidiText(q.opts[origIdx])}</span>
+              <span></span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      if (elPrev) elPrev.disabled = examSession.index <= 0;
+      if (elNext) elNext.disabled = examSession.index >= qs.length - 1;
+
+      renderExamMap();
+    }
+
+    function renderExamMap() {
+      if (!examSession) return;
+      const mapEl = document.getElementById(`e-q-map`);
+      const cntEl = document.getElementById(`e-map-count`);
+      if (!mapEl) return;
+      if (cntEl) cntEl.textContent = `${examSession.questions.length}`;
+
+      mapEl.innerHTML = examSession.questions.map(function(q, idx) {
+        const hasAns = examSession.answers[q.id] !== undefined;
+        const isFlagged = !!examSession.flags[q.id];
+        let cls = `q-dot`;
+        if (idx === examSession.index) cls += ` is-current`;
+        if (hasAns) cls += ` is-answered-exam`;
+        if (isFlagged) cls += ` is-bookmarked`;
+        return `<button type="button" class="${cls}" onclick="jumpToExam(${idx})">${idx + 1}</button>`;
+      }).join(``);
+    }
+
+    function selectExamOption(origIdx) {
+      if (!examSession || examSession.submitted) return;
+      const q = examSession.questions[examSession.index];
+      examSession.answers[q.id] = origIdx;
+      renderExamQuestion();
+    }
+
+    function toggleExamFlag() {
+      if (!examSession) return;
+      const q = examSession.questions[examSession.index];
+      examSession.flags[q.id] = !examSession.flags[q.id];
+      renderExamQuestion();
+    }
+
+    function stepExam(delta) {
+      if (!examSession) return;
+      const next = examSession.index + delta;
+      if (next >= 0 && next < examSession.questions.length) {
+        examSession.index = next;
+        renderExamQuestion();
+      }
+    }
+
+    function jumpToExam(idx) {
+      if (!examSession) return;
+      examSession.index = idx;
+      renderExamQuestion();
+    }
+
+    function abortMockExam(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `انقر مجدداً للتأكيد`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `إلغاء الاختبار`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `إلغاء الاختبار`;
+      if (examSession && examSession.timerId) clearInterval(examSession.timerId);
+      examSession = null;
+      updateModeTabsLock();
+      returnToExamSetup();
+    }
+
+    function returnToExamSetup() {
+      const setupEl = document.getElementById(`exam-setup`);
+      const activeEl = document.getElementById(`exam-active`);
+      const resEl = document.getElementById(`exam-results`);
+      if (activeEl) activeEl.classList.add(`hidden`);
+      if (resEl) resEl.classList.add(`hidden`);
+      if (setupEl) setupEl.classList.remove(`hidden`);
+    }
+
+    function submitMockExam() {
+      if (!examSession) return;
+      if (examSession.timerId) clearInterval(examSession.timerId);
+      examSession.submitted = true;
+      updateModeTabsLock();
+
+      let totalCorrect = 0;
+      const chStats = {};
+
+      examSession.questions.forEach(function(q) {
+        if (!chStats[q.ch]) chStats[q.ch] = { total: 0, correct: 0 };
+        chStats[q.ch].total++;
+        const chosen = examSession.answers[q.id];
+        const isRight = chosen === q.ans;
+        if (isRight) {
+          totalCorrect++;
+          chStats[q.ch].correct++;
+        }
+        // Record in persistent study progress as well
+        if (chosen !== undefined) {
+          appState.answers[q.id] = { selectedOriginalIdx: chosen, correct: isRight };
+        }
+      });
+
+      updateStatsAndChapters();
+      persistState();
+
+      const activeEl = document.getElementById(`exam-active`);
+      const resEl = document.getElementById(`exam-results`);
+      if (activeEl) activeEl.classList.add(`hidden`);
+      if (resEl) resEl.classList.remove(`hidden`);
+
+      const totalQs = examSession.questions.length;
+      const pct = Math.round((totalCorrect / totalQs) * 100);
+      const scoreEl = document.getElementById(`e-res-score`);
+      const pctEl = document.getElementById(`e-res-pct`);
+      const verdEl = document.getElementById(`e-res-verdict`);
+      const chBox = document.getElementById(`e-res-chapters`);
+
+      if (scoreEl) scoreEl.textContent = `${totalCorrect} / ${totalQs}`;
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (verdEl) {
+        verdEl.textContent = pct >= 85
+          ? `أداء ممتاز! إتقان عالٍ لمفاهيم نظم التشغيل في الفصول المختارة.`
+          : pct >= 65
+          ? `أداء جيد جداً — راجع الأسئلة الخاطئة أدناه لتثبيت الفروق الدقيقة.`
+          : `تحتاج إلى مراجعة إضافية في الفصول الأقل درجة، استخدم التدريب الموجّه على الأخطاء.`;
+      }
+
+      if (chBox) {
+        chBox.innerHTML = Object.keys(chStats).map(function(ch) {
+          const st = chStats[ch];
+          const chPct = Math.round((st.correct / st.total) * 100);
+          return `
+            <div class="result-ch-tile">
+              <div class="kpi-label">${CHAPTERS[ch].title}</div>
+              <div style="font-size:1.5rem; font-family:'IBM Plex Mono',monospace; margin:var(--space-xs) 0;">${st.correct} / ${st.total} (${chPct}%)</div>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      renderExamReviewList();
+    }
+
+    function toggleExamMistakesOnly() {
+      if (!examSession) return;
+      examSession.mistakesOnly = !examSession.mistakesOnly;
+      const btn = document.getElementById(`e-toggle-mistakes-btn`);
+      if (btn) btn.textContent = examSession.mistakesOnly ? `عرض جميع الأسئلة` : `عرض الأخطاء فقط`;
+      renderExamReviewList();
+    }
+
+    function renderExamReviewList() {
+      if (!examSession) return;
+      const listEl = document.getElementById(`e-res-review-list`);
+      if (!listEl) return;
+
+      const items = examSession.questions.filter(function(q) {
+        if (!examSession.mistakesOnly) return true;
+        return examSession.answers[q.id] !== q.ans;
+      });
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="empty-box"><p style="margin:0; font-weight:600;">مبارك! لم ترتكب أي أخطاء في هذا الاختبار.</p></div>`;
+        return;
+      }
+
+      listEl.innerHTML = items.map(function(q, idx) {
+        const chosen = examSession.answers[q.id];
+        const isRight = chosen === q.ans;
+        const chosenText = chosen !== undefined ? q.opts[chosen] : `لم تُجب`;
+        return `
+          <div class="bank-item">
+            <div class="bank-item-head">
+              <div class="q-badges">
+                <span class="q-tag q-tag--primary">${CHAPTERS[q.ch].short}</span>
+                <span class="q-tag ${isRight ? `` : `q-tag--num`}" style="background:${isRight ? `var(--positive-bg)` : `var(--error-bg)`}; color:${isRight ? `var(--positive)` : `var(--error)`};">
+                  ${isRight ? `صحيحة` : `خاطئة`}
+                </span>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="bookmarkFromList('${q.id}', this)">
+                ${appState.bookmarks.indexOf(q.id) !== -1 ? `محفوظ للمراجعة` : `حفظ للمراجعة`}
+              </button>
+            </div>
+            <p class="bank-item-q">${idx + 1}. ${formatBidiText(q.q)}</p>
+            <div style="font-size:0.9375rem;">
+              <div><strong>إجابتك:</strong> <span style="color:${isRight ? `var(--positive)` : `var(--error)`};">${formatBidiText(chosenText)}</span></div>
+              ${!isRight ? `<div><strong>الإجابة الصحيحة:</strong> <span style="color:var(--positive); font-weight:600;">${formatBidiText(q.opts[q.ans])}</span></div>` : ``}
+            </div>
+            <div class="bank-exp">${formatBidiText(q.exp)}</div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    // ==================== MODE 3: EXPLORER ====================
+    function renderExplorer() {
+      const searchEl = document.getElementById(`x-search`);
+      const chEl = document.getElementById(`x-chapter`);
+      const tyEl = document.getElementById(`x-type`);
+      const showAnsEl = document.getElementById(`x-show-answers`);
+      const listEl = document.getElementById(`x-list`);
+      const countEl = document.getElementById(`x-count-label`);
+
+      if (!listEl) return;
+
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      const ch = chEl ? chEl.value : `all`;
+      const ty = tyEl ? tyEl.value : `all`;
+      const showAns = showAnsEl ? showAnsEl.checked : true;
+
+      const filtered = QUESTIONS.filter(function(q) {
+        if (ch !== `all` && String(q.ch) !== ch) return false;
+        if (ty !== `all` && q.type !== ty) return false;
+        if (query) {
+          const hay = (q.q + ` ` + q.opts.join(` `) + ` ` + q.exp).toLowerCase();
+          if (hay.indexOf(query) === -1) return false;
+        }
+        return true;
+      });
+
+      if (countEl) countEl.textContent = `عرض ${filtered.length} من أصل ${QUESTIONS.length} سؤالاً`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-box"><p style="margin:0; font-weight:600;">لم يتم العثور على أسئلة تطابق عبارة البحث.</p></div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(function(q, index) {
+        const isBm = appState.bookmarks.indexOf(q.id) !== -1;
+        return `
+          <article class="bank-item explorer-question-card">
+            <div class="bank-item-head">
+              <div class="q-badges">
+                <span class="q-tag q-tag--primary">${CHAPTERS[q.ch].title}</span>
+                <span class="q-tag">${q.type === `mcq` ? `اختيار من متعدد` : `صح وخطأ`}</span>
+                <span class="q-tag q-tag--num">السؤال ${index + 1} · رقم ${q.num}</span>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="bookmarkFromList('${q.id}', this)">
+                ${isBm ? `محفوظ للمراجعة ★` : `حفظ للمراجعة`}
+              </button>
+            </div>
+            <div class="bank-item-q">
+              <strong style="display:block; color:var(--primary); font-size:0.82rem; margin-bottom:0.35rem;">السؤال</strong>
+              ${formatBidiText(q.q)}
+            </div>
+            <div class="bank-options-grid" aria-label="الاختيارات">
+              ${q.opts.map(function(opt, idx) {
+                const prefix = q.type === `tf` ? `` : `${ARABIC_LETTERS[idx]}) `;
+                const cls = showAns && idx === q.ans ? `bank-opt is-answer` : `bank-opt`;
+                return `<div class="${cls}">${prefix}${formatBidiText(opt)}${showAns && idx === q.ans ? ` <strong aria-label="الإجابة الصحيحة">✓ الإجابة الصحيحة</strong>` : ``}</div>`;
+              }).join(``)}
+            </div>
+            ${showAns ? `<div class="bank-exp"><strong>التفسير والإجابة</strong>${formatBidiText(q.exp)}</div>` : `<div class="bank-exp"><strong>الإجابات مخفية</strong>فعّل خيار إظهار الإجابات والشرح لعرض الحل.</div>`}
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function bookmarkFromList(qid, btn) {
+      toggleBookmarkById(qid);
+      const isBm = appState.bookmarks.indexOf(qid) !== -1;
+      if (btn) btn.textContent = isBm ? `محفوظ للمراجعة ★` : `حفظ للمراجعة`;
+    }
+
+    // ==================== EXPORT & RESET ====================
+    async function exportProgressCsv() {
+      const total = QUESTIONS.length;
+      const answered = Object.keys(appState.answers).filter(id => !!QUESTION_BY_ID[id]);
+      const correct = answered.filter(id => appState.answers[id].correct).length;
+      const wrong = answered.length - correct;
+      const pct = total ? Math.round(answered.length / total * 100) : 0;
+      const accuracy = answered.length ? Math.round(correct / answered.length * 100) : 0;
+      const canvas = document.createElement('canvas');
+      canvas.width = 1200; canvas.height = 1500;
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createLinearGradient(0,0,1200,1500);
+      grad.addColorStop(0,'#102a43'); grad.addColorStop(1,'#0f62fe');
+      ctx.fillStyle = grad; ctx.fillRect(0,0,1200,1500);
+      ctx.fillStyle = 'rgba(255,255,255,.09)';
+      for(let i=0;i<9;i++){ctx.beginPath();ctx.arc(1050-i*150,120+i*125,180,0,Math.PI*2);ctx.fill();}
+      ctx.direction='rtl'; ctx.textAlign='right';
+      ctx.fillStyle='#b9d7ff'; ctx.font='600 34px sans-serif';
+      ctx.fillText('مختبر مراجعة نظم التشغيل',1080,150);
+      ctx.fillStyle='#ffffff'; ctx.font='700 72px sans-serif';
+      ctx.fillText('تقدمي في بنك الأسئلة',1080,270);
+      ctx.fillStyle='#dceaff'; ctx.font='32px sans-serif';
+      ctx.fillText('ملخص إنجازي في الفصول ٣ – ٦',1080,330);
+      const cards=[
+        ['إجمالي الأسئلة المجاب عنها',`${answered.length} / ${total}`],
+        ['نسبة الإنجاز',`${pct}%`],
+        ['دقة الإجابات',answered.length?`${accuracy}%`:'—'],
+        ['إجابات صحيحة',String(correct)],
+        ['تحتاج إلى مراجعة',String(wrong)],
+        ['أسئلة محفوظة للمراجعة',String(appState.bookmarks.length)]
+      ];
+      cards.forEach((c,i)=>{
+        const col=i%2,row=Math.floor(i/2),x=100+col*510,y=440+row*245;
+        ctx.fillStyle='rgba(255,255,255,.13)'; ctx.beginPath(); ctx.roundRect(x,y,460,190,22);ctx.fill();
+        ctx.fillStyle='#dceaff';ctx.font='28px sans-serif';ctx.fillText(c[0],x+420,y+65);
+        ctx.fillStyle='#ffffff';ctx.font='700 58px sans-serif';ctx.fillText(c[1],x+420,y+140);
+      });
+      // Progress bar
+      ctx.fillStyle='rgba(255,255,255,.25)';ctx.beginPath();ctx.roundRect(100,1230,1000,24,12);ctx.fill();
+      ctx.fillStyle='#8de1c1';ctx.beginPath();ctx.roundRect(100,1230,1000*pct/100,24,12);ctx.fill();
+      ctx.fillStyle='#dceaff';ctx.font='26px sans-serif';ctx.fillText('استمر، كل سؤال يقربك من الإتقان ✦',1080,1360);
+      ctx.textAlign='left';ctx.font='22px sans-serif';ctx.fillText('OS QUESTION BANK',100,1430);
+      const blob = await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+      if(!blob){showBanner('تعذر إنشاء صورة التقدم على هذا المتصفح.');return;}
+      const file = new File([blob], 'my-os-study-progress.png',{type:'image/png'});
+      try{
+        if(navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
+          await navigator.share({title:'تقدمي في بنك أسئلة نظم التشغيل',text:`أنجزت ${answered.length} من ${total} سؤالاً بدقة ${answered.length?accuracy+'%':'—'}.`,files:[file]});
+          showBanner('تم تجهيز صورة تقدمك للمشاركة.');
+        }else{
+          const url=URL.createObjectURL(blob),a=document.createElement('a');
+          a.href=url;a.download='my-os-study-progress.png';document.body.appendChild(a);a.click();a.remove();
+          setTimeout(()=>URL.revokeObjectURL(url),1500);
+          showBanner('تم تنزيل صورة تقدمك. يمكنك مشاركتها مع أي شخص.');
+        }
+      }catch(err){
+        if(err && err.name==='AbortError') return;
+        const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='my-os-study-progress.png';a.click();URL.revokeObjectURL(url);
+        showBanner('تم تنزيل صورة تقدمك للمشاركة.');
+      }
+    }
+
+    function openBookmarksPanel(){
+      const overlay=document.getElementById('saved-overlay');
+      const list=document.getElementById('saved-question-list');
+      const ids=appState.bookmarks.slice();
+      document.getElementById('saved-panel-count').textContent=`${ids.length} سؤال محفوظ`;
+      if(!ids.length){
+        list.innerHTML='<div class="saved-empty"><div style="font-size:2rem">☆</div><p>لسه ما حفظتش أسئلة للمراجعة.</p><p>اضغط «حفظ للمراجعة» أثناء التدريب علشان تلاقي السؤال هنا.</p></div>';
+      }else{
+        list.innerHTML=ids.map((id,index)=>{
+          const q=QUESTION_BY_ID[id]; if(!q)return '';
+          return `<article class="saved-question">
+            <div class="saved-meta">${CHAPTERS[q.ch].title} · ${q.type==='mcq'?'اختيار من متعدد':'صح وخطأ'} · السؤال ${q.num}</div>
+            <p><strong>${index+1}.</strong> ${formatBidiText(q.q)}</p>
+            <div class="saved-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="returnToSavedQuestion('${String(q.id).replace(/'/g,"\\'")}')">ارجع للسؤال في التدريب</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="removeSavedQuestion('${String(q.id).replace(/'/g,"\\'")}')">إزالة من المحفوظات</button>
+            </div>
+          </article>`;
+        }).join('');
+      }
+      overlay.classList.add('is-open');
+      document.body.style.overflow='hidden';
+    }
+    function closeBookmarksPanel(){
+      const overlay=document.getElementById('saved-overlay');
+      if(overlay)overlay.classList.remove('is-open');
+      document.body.style.overflow='';
+    }
+    function returnToSavedQuestion(id){
+      const q=QUESTION_BY_ID[id]; if(!q)return;
+      closeBookmarksPanel();
+      const ch=document.getElementById('p-filter-chapter');
+      const ty=document.getElementById('p-filter-type');
+      const st=document.getElementById('p-filter-status');
+      if(ch)ch.value='all'; if(ty)ty.value='all'; if(st)st.value='all';
+      appState.mode='practice';
+      if(typeof switchMode==='function')switchMode('practice');
+      applyPracticeFilters(id);
+      const idx=practiceFiltered.findIndex(item=>item.id===id);
+      if(idx>=0){practiceIndex=idx;renderPractice();}
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function removeSavedQuestion(id){
+      const idx=appState.bookmarks.indexOf(id);
+      if(idx>=0)appState.bookmarks.splice(idx,1);
+      persistState();updateStatsAndChapters();openBookmarksPanel();
+      if(appState.mode==='practice')renderPractice();
+    }
+
+    function handleResetProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-triangle" width="16" height="16" aria-hidden="true"></i> تأكيد مسح التقدم؟`;
+        if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i> ابدأ من الأول`;
+            if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i> ابدأ من الأول`;
+      appState.answers = {};
+      appState.bookmarks = [];
+      optionOrderCache = {};
+      updateStatsAndChapters();
+      applyPracticeFilters();
+      if (appState.mode === `explorer`) renderExplorer();
+      persistState();
+      showBanner(`تمت إعادة تعيين جميع الإجابات والمحفوظات بنجاح.`);
+      if (window.lucide && typeof window.lucide.createIcons === `function`) window.lucide.createIcons();
+    }
+
+    // ==================== KEYBOARD SHORTCUTS ====================
+    document.addEventListener(`keydown`, function(e) {
+      const activeTag = document.activeElement ? document.activeElement.tagName : ``;
+      if (activeTag === `INPUT` || activeTag === `SELECT` || activeTag === `TEXTAREA`) return;
+
+      if (appState.mode === `practice` && practiceFiltered.length > 0) {
+        if (e.key === `ArrowLeft`) {
+          e.preventDefault();
+          stepPractice(1);
+        } else if (e.key === `ArrowRight`) {
+          e.preventDefault();
+          stepPractice(-1);
+        } else if ([`1`, `2`, `3`, `4`].indexOf(e.key) !== -1) {
+          const q = practiceFiltered[practiceIndex];
+          const idx = Number(e.key) - 1;
+          const order = getOptionOrder(q);
+          if (q && idx < order.length && !appState.answers[q.id]) {
+            selectPracticeOption(order[idx]);
+          }
+        }
+      } else if (appState.mode === `exam` && examSession && !examSession.submitted) {
+        if (e.key === `ArrowLeft`) {
+          e.preventDefault();
+          stepExam(1);
+        } else if (e.key === `ArrowRight`) {
+          e.preventDefault();
+          stepExam(-1);
+        } else if ([`1`, `2`, `3`, `4`].indexOf(e.key) !== -1) {
+          const q = examSession.questions[examSession.index];
+          const idx = Number(e.key) - 1;
+          const order = examSession.optOrders[q.id];
+          if (q && idx < order.length) {
+            selectExamOption(order[idx]);
+          }
+        }
+      }
+    });
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+
+  <div class="saved-overlay" id="saved-overlay" role="dialog" aria-modal="true" aria-labelledby="saved-panel-title" onclick="if(event.target===this) closeBookmarksPanel()">
+    <section class="saved-panel">
+      <div class="saved-head">
+        <div><h2 id="saved-panel-title" style="margin:0">أسئلتك المحفوظة للمراجعة</h2><small id="saved-panel-count" class="saved-meta"></small></div>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeBookmarksPanel()" aria-label="إغلاق">✕ إغلاق</button>
+      </div>
+      <div id="saved-question-list" class="saved-list"></div>
+    </section>
+  </div>
+
+</body>
+</html>
